@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{reading}[2026/12/13 Proof notes]
+\RequirePackage[a4paper,top=25mm,bottom=24mm,left=26.5mm,right=26.5mm,headheight=17pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{amsthm}
+\RequirePackage{newtxtext,newtxmath}
+\RequirePackage{fancyhdr,needspace,enumitem,xcolor,etoolbox}
+\RequirePackage[unicode,colorlinks,bookmarksnumbered,hyperfootnotes=false]{hyperref}
+\definecolor{ink}{HTML}{17384B}
+\definecolor{sea}{HTML}{056C69}
+\definecolor{slate}{HTML}{465F70}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdfdisplaydoctitle=true}
+\RequirePackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}\raggedright}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{17pt plus 3pt minus 1pt}{8pt}
+\newcommand{\shortname}{Non-oscillation of gradient trajectories}
+\linespread{1.07}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily\shortname}
+\fancyhead[R]{\small\color{slate}\sffamily\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.3em}
+\newtheoremstyle{localresult}{8pt}{5pt}{\itshape}{}{\bfseries}{.}{0.65em}{}
+\theoremstyle{localresult}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\BeforeBeginEnvironment{lemma}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{8\baselineskip}}
+\BeforeBeginEnvironment{proof}{\Needspace{3.5\baselineskip}}
+\setlength{\parskip}{1.8pt plus 0.8pt minus 0.7pt}
+\setlength{\emergencystretch}{2.2em}
+\setlist{leftmargin=1.9em,itemsep=2pt,parsep=1pt,topsep=3pt}
+\raggedbottom
+\clubpenalty=6000\widowpenalty=7000
+\allowdisplaybreaks[2]
+\newcommand{\heading}[1]{%
+  \thispagestyle{plain}\pdfbookmark[1]{#1}{main}
+  {\centering\fontsize{18}{23}\selectfont\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\step}[1]{\par\Needspace{4.2\baselineskip}\vspace{3pt}\noindent
+  {\itshape #1}\enspace\ignorespaces}
+\newcommand{\unit}[2]{\Needspace{8\baselineskip}\section{#2}\label{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bp}{\mathfrak p}
+\newcommand{\bq}{\mathfrak q}
+\newcommand{\bu}{\mathfrak u}
+\newcommand{\D}{\mathcal R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dt}{\frac{\dd}{\dd t}}
+\newcommand{\grad}{\nabla}
+\newcommand{\e}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Miller}{\href{https://doi.org/10.1016/0168-0072(94)90048-5}{Miller (1994)}}
+\newcommand{\upgrade}{\href{https://people.math.osu.edu/miller.1987/newpowers.pdf}{Miller (2009)}}
+\newcommand{\DS}{\href{https://citeseerx.ist.psu.edu/document?doi=cc8c9a2a0d6deea639b6548fd2b724f8dadeed0b&repid=rep1&type=pdf\#page=3}{van den Dries \& Speissegger, Thm.~2.1}}

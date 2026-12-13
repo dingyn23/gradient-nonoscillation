@@ -1,0 +1,6 @@
+'Statement.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statement.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statement.moussu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statement.all_or_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statement.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Statement.analytic_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

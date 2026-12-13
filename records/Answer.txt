@@ -1,0 +1,4 @@
+'Answer.defines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer.miller_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer.preparation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Answer.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

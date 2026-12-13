@@ -1,0 +1,16 @@
+name = "GradientNonoscillation"
+version = "0.1.0"
+defaultTargets = ["MainProof"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MainProof"
+srcDir = "formal"
+roots = ["Problem", "MoussuProof", "Statement", "Answer"]
+# Keep the verified sources in their original, pre-module Lean syntax.
+allowNonModules = true
+moreLeanArgs = ["-t", "0", "-DwarningAsError=true"]

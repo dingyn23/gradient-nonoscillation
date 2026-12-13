@@ -1,0 +1,1176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{reading}
+\hypersetup{pdftitle={Non-oscillation of Real Analytic Gradient Trajectories},pdfauthor={}}
+\begin{document}
+\heading{Non-oscillation of Real Analytic Gradient Trajectories}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textit{Provenance.} GPT-6.3 Astra, running in Codex, produced the mathematical proof, the Lean formalization, and the manuscript in their entirety.}
+\endgroup
+
+\noindent\textbf{Theorem.}
+Let $(M,g)$ be an $n$-dimensional real analytic Riemannian manifold, let $f:M\to\R$ be real analytic and let $\gamma:[0,\infty)\to M$ be continuous. Assume
+\[
+ \dot\gamma(t)=\grad_g f(\gamma(t))\quad(t>0),\qquad
+ \omega(\gamma)=\{P_*\}.
+\]
+Here $\omega(\gamma)$ is the set of accumulation points of $\gamma(t)$ as $t\to\infty$. For any set $S$ given near $P_*$ by a real analytic equation $H=0$, there is an open neighborhood $U$ of $P_*$ containing a tail of the trajectory such that $S\cap U$ is relatively closed in $U$. For every $T\ge0$ with $\gamma([T,\infty))\subset U$,
+\[
+ \gamma([T,\infty))\subset S
+ \quad\text{or}\quad
+ \#\{t\ge T:\gamma(t)\in S\}<\infty .
+\]
+In particular, $\gamma$ is nonoscillating at $P_*$.
+
+\unit{sec:goal}{Localization and preparation}
+We first observe that $\gamma(t)\to P_*$. Otherwise there is a relatively compact coordinate ball $V$ centered at $P_*$ and there are times
+\[
+ s_i<t_i<s_{i+1},\qquad s_i\to\infty,\qquad
+ \gamma(s_i)\in V,\qquad \gamma(t_i)\notin V .
+\]
+Continuity gives $\tau_i\in[s_i,t_i]$ with $\gamma(\tau_i)\in\partial V$. Compactness gives $P'\in\partial V\cap\omega(\gamma)$, contradicting $\omega(\gamma)=\{P_*\}$.
+
+Replace $f$ by $-f$ and use the negative gradient convention. Choose analytic coordinates with $\varphi(P_*)=0$ and set $x=\varphi\circ\gamma$. For $z=\varphi(p)$ write
+\[
+ f_\varphi(z)=f(p),\qquad
+ g_\varphi(z)(v,w)=g_p(D\varphi^{-1}_z v,D\varphi^{-1}_z w).
+\]
+By the definition of the gradient and the chain rule, for all sufficiently large $t$ and all $v\in\R^n$,
+\[
+ g_\varphi(x)(\dot x,v)
+ =g_\gamma(\dot\gamma,D\varphi^{-1}_x v)
+ =-\dd f_\gamma[D\varphi^{-1}_x v]
+ =-Df_\varphi(x)[v].
+\]
+Suppressing the subscript $\varphi$, we have
+\begin{equation}\label{eq:flow}
+ x(t)\to0,\qquad g(x(t))(\dot x(t),v)=-Df(x(t))[v]\quad(v\in\R^n).
+\end{equation}
+Restrict the chart so that $g,g^{-1}$ and $Dg$ are uniformly bounded. In dimension zero the trajectory is eventually constant, so we may assume $n>0$.
+
+Let $\D=\R_{\mathrm{an,pow}}$ denote the ordered real field expanded by real constants and the functions
+\[
+ \widetilde A(z)=
+ \begin{cases}
+ A(z),&z\in[-1,1]^m,\\
+ 0,&z\notin[-1,1]^m,
+ \end{cases}
+ \qquad
+ p_\alpha(s)=
+ \begin{cases}
+ s^\alpha,&s>0,\\
+ 0,&s\le0 .
+ \end{cases}
+\]
+Here $A$ ranges over real analytic functions on neighborhoods of the box, and $\alpha$ over fixed real exponents. Definability is first-order definability in $\D$, applied to the graph in the case of a function. If $A$ is analytic near the origin, take $\delta>0$ with $[-\delta,\delta]^m$ in its domain and put $A_\delta(z)=A(\delta z)$. Then
+\[
+ A(x)=\widetilde{A_\delta}(x/\delta)\qquad (|x|_\infty<\delta).
+\]
+Hence $f$, the entries of $g$, $H$ and analytic coordinate changes are definable near the origin. A germ of $S$ at $P_*$ is definable if $S\cap V=V\cap\varphi^{-1}(E)$ for some coordinate neighborhood $V$ of $P_*$ and some definable $E\subset\R^n$. This is independent of the analytic chart. For every such $S$ we prove
+\begin{equation}\label{eq:set}
+ \exists T_S\ge0,\qquad
+ \gamma([T_S,\infty))\subset S
+ \ \text{or}\ \gamma([T_S,\infty))\cap S=\varnothing .
+\end{equation}
+Any representative of the germ may be used, since convergence allows us to increase $T_S$ when changing representatives. We use \eqref{eq:flow} only on a tail and make no definability assumption on the trajectory.
+
+We shall use two results from real geometry. By \Miller{} and \upgrade, the structure $\D$ is o-minimal and polynomially bounded. Explicitly,
+\[
+ \begin{aligned}
+ &E\subset\R\ \text{definable}
+ \ \Longrightarrow\ E=\bigcup_{i=1}^{m} I_i,\quad I_i\subset\R\ \text{an interval or a singleton},\\
+ &G:\R\to\R\ \text{definable}
+ \ \Longrightarrow\ \exists N\in\mathbb N\ \exists s_0>0\ \forall s\ge s_0,\quad |G(s)|\le s^N .
+ \end{aligned}
+\]
+The preparation theorem of \DS{} applies to a definable function $G(q,z)$ of parameters $q$ and a single real variable $z$. Its domain has a finite definable cover on each member of which
+\begin{equation}\label{eq:prep}
+ G(q,z)=|z-\theta(q)|^\alpha A(q)u(q,z),\qquad
+ z\ne\theta(q),\qquad |u-1|<\tfrac12 .
+\end{equation}
+Here $\theta,A,u$ are definable, $\alpha$ is fixed on each piece and $A$ may vanish. For a partial function we first extend by zero. If there are no parameters we may adjoin a dummy real variable. By \eqref{eq:prep},
+\[
+ \tfrac12|A|\,|z-\theta|^\alpha\le |G|\le\tfrac32|A|\,|z-\theta|^\alpha .
+\]
+For positive quantities $s,t$, write $s\asymp t$ if $c t\le s\le Ct$ for some $c,C>0$. Positive constants $c,C$ may vary from one estimate to the next.
+
+\unit{sec:real}{Definable decompositions and differential estimates}
+\step{Boundaries of one-dimensional fibers and definable choice.}
+For a definable $E\subset\R^m\times\R$ put $E_q=\{z:(q,z)\in E\}$. By o-minimality $\partial E_q$ is finite. For a bound independent of $q$ apply \eqref{eq:prep} to the definable function
+\[
+ d(q,z)=\begin{cases}
+ \inf_{s\in\partial E_q}|z-s|,&\partial E_q\ne\varnothing,\\
+ 0,&\partial E_q=\varnothing.
+ \end{cases}
+\]
+Fix $q$ and $z_0\in\partial E_q$. Take $z_j\notin\partial E_q$ tending to $z_0$ and pass to a subsequence with $(q,z_j)$ in one piece. Since
+\[
+      0<\tfrac12|A(q)|\,|z_j-\theta(q)|^\alpha
+        \le d(q,z_j)\le |z_j-z_0|\to0 ,
+\]
+we have $\theta(q)=z_0$. Thus finitely many definable functions $\theta_1,\ldots,\theta_N$ satisfy
+\[
+ \partial E_q\subset\{\theta_1(q),\ldots,\theta_N(q)\}\quad(\forall q).
+\]
+Subdivide the base by the order of the centers and remove ties. Write $\theta_1<\cdots<\theta_s$ for the distinct centers on a piece. Membership is constant on each intervening interval. If $s\ge1$ and $E_q\ne\varnothing$, then
+\[
+ E_q\cap\left(
+ \{\theta_1,\ldots,\theta_s\}\cup
+ \{(\theta_i+\theta_{i+1})/2:1\le i<s\}\cup
+ \{\theta_1-1,\theta_s+1\}\right)\ne\varnothing .
+\]
+With no centers use $0$. The first admissible point in a fixed order gives a definable choice. For higher-dimensional fibers choose a coordinate on the projection and continue one coordinate at a time. For a finite family combine all centers and subdivide the base according to the truth values on each interval and at each center.
+
+\step{Boundaries and generic smoothness.}
+A property holds generically if it holds on a dense definable open set.
+
+First prove $\operatorname{int}(\partial E)=\varnothing$ by induction on dimension, the one-dimensional case being known. For each open interval $I$ with rational endpoints put
+\[
+ A_I=\{q:I\subset E_q\},\qquad B_I=\{q:I\subset E_q^c\}.
+\]
+Given an open box $V\times J$, induction and the Baire category theorem give
+\[
+ q\in V\setminus\bigcup_I(\partial A_I\cup\partial B_I).
+\]
+Since $\partial E_q$ is finite, choose $I\subset J$ with $q\in A_I\cup B_I$. Some open neighborhood $V'\subset V$ of $q$ then satisfies $V'\times I\subset E$ or $V'\times I\subset E^c$. This proves the induction step.
+
+For a definable map $F$ let $\mathcal V$ be a countable basis of the target. Every
+\[
+       x\notin\bigcup_{V\in\mathcal V}\partial F^{-1}(V)
+\]
+is a continuity point of $F$. By Baire these points are dense. The continuity set is definable, so its interior is dense. For a unary definable function $G$, o-minimality gives, for each $s$,
+\[
+ \exists r>s,\quad
+ \big(\forall t\in(s,r),\ G(t)\ge G(s)\big)
+ \ \lor\ \big(\forall t\in(s,r),\ G(t)\le G(s)\big).
+\]
+Inside any given interval choose a subinterval with one alternative fixed, and choose $r(s)$ definably. Near a continuity point of $r$ take an open interval $J$ with $\sup J<\inf_{s\in J}r(s)$. Hence $G$ is monotone on $J$ and differentiable almost everywhere there. The differentiability points are therefore dense. Applying this on coordinate lines, each partial derivative exists on a dense definable set. Definability follows from the quantified limit condition, for example
+\[
+ \partial_i F(x)=v\ \Longleftrightarrow\
+ \forall\epsilon>0\ \exists\delta>0\ \forall t,\quad
+ 0<|t|<\delta\ \Longrightarrow\
+ |F(x+t e_i)-F(x)-tv|\le\epsilon|t| .
+\]
+All partial derivatives exist and are continuous on a dense open set, giving $C^1$ regularity there. Iteration proves the result for each prescribed finite order $j$. Differentiability, derivative signs and monotonicity on the line are definable conditions, so their numbers of dividing points are uniformly bounded in families.
+
+\step{Dimension and graphs of bounded slope.}
+For a nonempty definable $S\subset\R^n$ put
+\[
+ \dim S=\max\{k:\ \exists\,\pi:\R^n\to\R^k\ \text{linear},\
+                      \operatorname{int}(\pi S)\ne\varnothing\}.
+\]
+A finite union has the maximum of the individual dimensions, since the closure of a definable set with empty interior still has empty interior. If $F$ is definable and $\pi F(S)$ contains an open $k$-box $V$, make a definable choice $Q$ on $V$ with
+\[
+           Q(b)\in S,\qquad \pi F(Q(b))=b .
+\]
+The injection $Q$ is $C^1$ on a smaller open box and its differential has rank $k$ at some $b_*$. To prove the rank assertion, induct on $k$. The case $k=0$ is immediate. For $k>0$, $Q$ is nonconstant, so some component has nonzero differential at some point. Use that component as the first local coordinate. On a slice with this coordinate fixed, the remaining components still form an injection. Induction gives a point of rank $k-1$ on the slice. Including the first coordinate gives full rank. For a linear left inverse $L$ of $DQ(b_*)$ we have $D(LQ)(b_*)=\id$. By the inverse function theorem, $LS$ contains an open set. This proves $\dim F(S)\le\dim S$.
+
+Suppose $\dim S=k$. For any linear projection $\pi$ to $\R^k$ and scalar linear coordinate $\ell$, the set $(\pi,\ell)S$ has empty interior. Near a generic base point, $\ell$ can take only the values of the finitely many centers. Otherwise the fiber would contain an interval between continuous centers and this condition would persist nearby, giving interior. Combining the scalar lists gives finitely many candidate graphs $P_i$. Near a generic base point they are continuous, and membership $P_i(b)\in S$ and equality $\pi P_i(b)=b$ are locally constant tests. If $x_m\in S$ converges to $x$ over such a point, take a subsequence with a fixed index in $x_m=P_i(\pi x_m)$. Continuity and local constancy of membership imply $x=P_i(\pi x)\in S$. Thus $\pi(\overline S\setminus S)$ has empty interior for every projection to $\R^k$, so
+\[
+        \dim(\overline S\setminus S)< k
+        \quad(\overline S\setminus S\ne\varnothing).
+\]
+Now $S=\overline S\setminus(\overline S\setminus S)$ is a finite Boolean combination of open sets, by induction on dimension.
+
+Take a finite $1/2$-net in the closed unit ball of the space of linear operators from $\R^n$ to $\R^k$. For any $k$-plane $T$, orthogonal projection followed by isometric coordinates preserves lengths on $T$. Hence some $\pi$ in the net satisfies
+\[
+                    |\pi v|\ge |v|/2\qquad(v\in T).
+\]
+For each of these maps keep the smooth graph pieces on which $P_i(b)\in S$, $\pi P_i(b)=b$ and $\norm{DP_i(b)}\le2$. If the remainder had dimension $k$, it would admit a $C^1$ section $Q$ over an open $k$-box for some projection. Its differential is injective everywhere. Take a generic point $b_*$ where all tests $Q(b)=P_i(\pi Q(b))$ and membership in the smooth domains are locally constant. Choose $\pi$ as above for $T=\operatorname{im} DQ(b_*)$. Since $\pi Q$ is locally invertible its image meets the generic base points. Thus one matching equality holds near $b_*$. We obtain
+\[
+ DP_i(\pi Q(b_*))=DQ(b_*)\big(\pi DQ(b_*)\big)^{-1},\qquad
+ \norm{DP_i(\pi Q(b_*))}\le2 .
+\]
+This contradicts membership of $Q(b_*)$ in the remainder. Finally discard the boundaries of the base domains and the exceptional sets for $C^3$. By the image dimension estimate, the resulting finitely many $C^3$ graphs over open domains cover $S$ up to a definable subset of dimension less than $k$.
+
+We shall use the next estimate to compare the curvature of a graph with the distance of the trajectory from it.
+
+\begin{lemma}\label{lem:log}
+Let $m\ge1$ and let $G:\R^m\to\R$ be definable. There is a nonempty closed definable set $Z$ of dimension less than $m$ such that $G$ is $C^1$ off $Z$ and, for some $C>0$,
+\begin{equation}\label{eq:log}
+     \dist(q,Z)\,\norm{DG(q)}\le C|G(q)|\qquad(q\notin Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Include in $Z$ the exceptional set for $C^1$ regularity and the boundary of the zero set. Include the origin to ensure $Z$ is nonempty. Inside the zero set both sides vanish. On the open region where $G\ne0$, for each unit coordinate direction $v$ also remove the exceptional set for $C^1$ regularity of $|DG[v]/G|$ and the boundary of the sign condition on its derivative along $v$, taking closures. Choose $\sigma\in\{-1,1\}$ so that $|DG[v]/G|$ is nondecreasing along the segment $q+\sigma s v$, $0\le s\le\dist(q,Z)/2$.
+
+If the initial ratio times the distance traveled could exceed arbitrarily large $T$, choose such segments $[q_0(T),q_1(T)]$ definably. The directional derivative of $\log|G|$ has constant nonzero sign there. By the mean value theorem,
+\[
+ \max\left(\left|\frac{G(q_1)}{G(q_0)}\right|,
+           \left|\frac{G(q_0)}{G(q_1)}\right|\right)>e^T .
+\]
+The left side is definable in $T$, contradicting polynomial boundedness. Combining the coordinate estimates gives \eqref{eq:log}.
+\end{proof}
+
+\unit{sec:base}{Reduction to normal coordinates}
+
+Say that a curve $b(t)$ eventually decides a definable set $E$ if it eventually lies in $E$ or in its complement. If this holds for every definable $E$, then
+\[
+ \bq=\{E\subset\R^k:E\text{ is definable and } b(t)\text{ eventually lies in }E\}
+\]
+is an ultrafilter on the Boolean algebra of definable sets. We call $\bq$ full-dimensional if it contains no set of dimension less than $k$. We write $b(t)\to\bq$ if $b(t)$ eventually lies in each $E\in\bq$.
+
+\begin{proposition}\label{prop:normal}
+Suppose that \eqref{eq:set} fails for some definable set germ. Then for some $0\le k<n$ there are a definable $C^3$ graph $P$ of bounded slope over an open set $D\subset\R^k$ and a definable $C^2$ normal frame $\mathcal{N}$ along $P$ such that a tail of the trajectory admits a $C^1$ representation
+\begin{equation}\label{eq:normal}
+ x(t)=P(b(t))+\mathcal{N}(b(t))u(t),\qquad \rho(t)=|u(t)|.
+\end{equation}
+The columns of $\mathcal{N}$ are orthonormal for $g(P)$. Let $Z$ range over nonempty closed definable subsets of $\R^k$ of dimension less than $k$. There is a full-dimensional ultrafilter $\bq$ such that
+\begin{equation}\label{eq:thin}
+ b(t)\to\bq,\qquad \rho(t)\to0,\qquad
+ \rho(t)=o(\dist(b(t),Z)) \quad\text{for each such } Z .
+\end{equation}
+The radius $\rho$ is positive at arbitrarily large times. If $\rho$ is eventually positive, neither of the following can hold.
+\begin{align}
+ & u/h(b)\to v\ne0,\qquad h>0\ \text{definable},\label{eq:reject1}\\
+ & u/\rho\to v,\qquad (b,\rho)\ \text{eventually decides every definable test}.\label{eq:reject2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By the finite Boolean description of Section~\ref{sec:real}, some definable open set $O_0$ is visited and left arbitrarily late. The intervals $[T,\infty)$ together with $\{t:x(t)\in O_0\}$ have the finite intersection property. Let $\bu$ be an ultrafilter on the time axis containing all these sets. A condition $A(t)$ holds along $\bu$ if $\{t:A(t)\}\in\bu$. Exactly one of $A$ and its negation holds along $\bu$. Finitely many conditions holding along $\bu$ also hold simultaneously along $\bu$.
+
+Let $\mathcal O$ be the family of definable open sets $O$ satisfying
+\[
+ \{t:x(t)\in O\}\in\bu,\qquad
+ \forall T\ \exists t\ge T,\quad x(t)\notin O .
+\]
+Set $r_O(t)=\dist(x(t),O^c)$. For nonnegative functions $d$ write
+\[
+ d\in\mathcal I\quad\Longleftrightarrow\quad
+ \exists O\in\mathcal O\ \exists C>0,\qquad
+ \{t:d(t)\le C r_O(t)\}\in\bu .
+\]
+Call members of $\mathcal I$ small. Since $0\in\partial O$, each $r_O$ is positive along $\bu$ and tends to zero. Comparing two radii along $\bu$ and taking the larger shows that $\mathcal I$ is closed under addition. If $d\notin\mathcal I$, then $r_O=o(d)$ along $\bu$ for every $O\in\mathcal O$.
+
+For each definable open $W$ we claim
+\begin{equation}\label{eq:open}
+ \big(\forall y,\ |y-x|\in\mathcal I\ \Longrightarrow\
+          \{t:y(t)\in W\}\in\bu\big)
+ \ \Longrightarrow\ \exists T,\quad x([T,\infty))\subset W .
+\end{equation}
+Indeed, take $y=x$. If the conclusion fails then $W\in\mathcal O$. Along $\bu$ let $y(t)\in W^c$ be a nearest point to $x(t)$. Then $|y-x|=r_W\in\mathcal I$, a contradiction.
+
+\step{Minimality of dimension.}
+Among definable sets containing points $p(t)$ along $\bu$ with $|p(t)-x(t)|$ small, take one of least dimension $k$. Each $\partial O$ qualifies, so $k<n$. Apply the graph decomposition of Section~\ref{sec:real}. Minimality rules out the lower-dimensional remainder. One of the finitely many graphs is selected along $\bu$. Write
+\[
+ p(t)=P(b_0(t)),\quad b_0\in D\subset\R^k,\quad
+ \pi P(b_0)=b_0,\quad \norm{DP}\le C .
+\]
+We may take $D$ open and $P$ of class $C^3$ since the discarded pieces also have smaller dimension.
+
+When $k=0$, conditions on nonempty closed lower-dimensional definable sets $Z$ in the base are vacuous and all differentials in $b$ vanish. For any such $Z$, $\dist(b_0,Z)$ cannot be small. Otherwise follow a shortest segment from $b_0$ toward $Z$. If it reaches $Z\cap D$ first, the distance traveled on the graph is at most $C\dist(b_0,Z)$. If it hits $\partial D$ first, the slope bound gives a limit point of the graph projecting to $\partial D$, hence in $\overline{P(D)}\setminus P(D)$. This puts either $P(Z\cap D)$ or the missing part of the graph closure within small distance. Both have dimension less than $k$.
+
+Consequently, if $|y-x|$ is small, so is $|\pi y-b_0|$, and along $\bu$ we have
+\[
+ |\pi y-b_0|=o(\dist(b_0,Z)),\qquad
+ \pi y\in D,\qquad |y-P(\pi y)|\le |y-p|+C|\pi y-b_0|.
+\]
+The segment to $\pi y$ misses $\partial D$, which gives the last two claims. This is automatic if the boundary is empty. The last bound is still small.
+
+\step{Linear projection and construction of normal coordinates.}
+Write $B(t)=\pi x(t)$. For any definable $E\subset\R^k$, choose the side containing $b_0$ along $\bu$. Since $\partial E$ has smaller dimension, all the perturbed projections $\pi y$ above lie in the interior of this side along $\bu$. Applying \eqref{eq:open} to the preimage of that interior shows that $B(t)$ is eventually on the chosen side. Similarly, for each $\e>0$, apply \eqref{eq:open} separately to the two open conditions
+\[
+ |y-P(\pi y)|<\e,\qquad
+ |y-P(\pi y)|<\e\,\dist(\pi y,Z),\qquad \pi y\in D .
+\]
+On the entire tail we obtain
+\[
+ D_0=|x-P(B)|\longrightarrow0,\qquad D_0=o(\dist(B,Z)).
+\]
+Since $\dist(b_0,Z)\notin\mathcal I$, $B$ eventually avoids each given closed lower-dimensional definable set $Z$. Thus the ultrafilter $\bq$ determined by $B$ is full-dimensional.
+
+If $k=0$, the graph is the origin since $P(B)\to0$. A fixed $g(0)$-orthonormal basis gives \eqref{eq:normal}. Assume $k>0$. Since $P(B)\to0$, we may restrict $D$ to an open set on which $P$ takes values in the coordinate neighborhood of uniform positivity. By definable choice take a matrix $\mathcal{N}$ with
+\[
+ DP\tr g(P)\mathcal{N}=0,\qquad \mathcal{N}\tr g(P)\mathcal{N}=\id_{\R^{n-k}} .
+\]
+Removing a lower-dimensional base set makes $\mathcal{N}$ of class $C^2$. From $\pi DP=\id$ and the slope bound,
+\[
+ |DP(B)v+\mathcal{N}(B)w|_{g(P(B))}^2=|DP(B)v|_{g(P(B))}^2+|w|^2
+             \asymp |v|^2+|w|^2 .
+\]
+It follows that
+\[
+ A_0=(DP(B),\mathcal{N}(B)),\qquad \norm{A_0}+\norm{A_0^{-1}}\le C .
+\]
+Apply \eqref{eq:log} to the bounded entries of $DP,\mathcal{N}$. Combine their exceptional sets, the domain boundaries and the origin into $Z_0$. On $|b-B|\le C_0 D_0$, for each fixed $C_0$,
+\[
+ |D^2P(b)|+|D\mathcal{N}(b)|\le C/\dist(B,Z_0),\qquad
+ \frac{D_0}{\dist(B,Z_0)}\longrightarrow0.
+\]
+If $D_0>0$, the map $\Phi(b,u)=P(b)+\mathcal{N}(b)u$ satisfies $\norm{D\Phi-A_0}=o(1)$ on the ball of radius $C_0D_0$ centered at $(B,0)$. For $C_0>4\sup\norm{A_0^{-1}}$, the map $w\mapsto w+A_0^{-1}(x-\Phi(w))$ eventually has Lipschitz constant less than $1/4$ and moves the center by less than a quarter of the radius. Contraction gives \eqref{eq:normal}, with
+\[
+ |b-B|+\rho\le C D_0,\qquad D_0\le |\mathcal{N}(b)u|+|P(b)-P(B)|\le C'\rho .
+\]
+The second inequality uses $B-b=\pi \mathcal{N}(b)u$. For $D_0>0$ the solution is in the interior of the ball, so local uniqueness identifies it with the local inverse. For $D_0=0$ take $(B,0)$. The first bound gives continuity, so the solution still agrees with the local inverse near that point. This proves \eqref{eq:thin}. Indeed, $|b-B|=o(\dist(B,\partial E))$ for every definable $E$ with nonempty boundary, so $b$ and $B$ determine the same $\bq$.
+
+If $u$ eventually vanishes, $x=P(b)$ eventually decides every definable set, contrary to our assumption. Thus $\rho$ is positive at arbitrarily large times. On the other hand, $D_0\in\mathcal I$ gives $\rho\in\mathcal I$. Suppose that $\rho$ is eventually positive and that \eqref{eq:reject1} or \eqref{eq:reject2} holds. Set $s=h(b)$ or $s=\rho$, respectively. In both cases $s\asymp\rho$ and $X=P(b)+\mathcal{N}(b)sv$ satisfies $|x-X|=o(s)$. Since $\rho\in\mathcal I$, choose $O\in\mathcal O$ with $\rho\le C r_O$ along $\bu$. Then along $\bu$,
+\[
+             \dist(X,O^c)\ge r_O-|x-X|\ge c s\qquad(c>0).
+\]
+The inequality $\dist(X,O^c)\ge cs$ is a definable condition on $b$ or $(b,\rho)$. Since its truth value is eventually constant, it holds for all sufficiently large $t$. Hence $x$ eventually lies in $O$, contrary to $O\in\mathcal O$.
+\end{proof}
+
+So far we have only used the fact that $x$ is $C^1$ and tends to zero. We shall use the gradient equation to show that one of \eqref{eq:reject1} and \eqref{eq:reject2} must hold.
+
+\unit{sec:cut}{Comparison of radii and scale estimates}
+
+Fix $P,\mathcal{N},b,u$ and $\bq$ as in Proposition~\ref{prop:normal}. Two definable functions $g_1,g_2$ give the same germ at $\bq$ if $\{b:g_1(b)=g_2(b)\}\in\bq$. Each definable scalar $g$ has an extended real limit along $\bq$, given by
+\[
+ \lim_{\bq}g=\sup\{c\in\R:\{b:g(b)>c\}\in\bq\}\in[-\infty,+\infty].
+\]
+Indeed $\bq$ decides each definable condition. A statement holds near $\bq$ if it holds on a definable open set belonging to $\bq$. Full dimension gives $\operatorname{int} E\in\bq$ whenever $E\in\bq$.
+
+\step{Case 1.}
+Suppose first that some positive definable germ $h$ satisfies
+\begin{equation}\label{eq:finite}
+             0<\limsup_{t\to\infty}\frac{\rho(t)}{h(b(t))}<\infty .
+\end{equation}
+By \eqref{eq:finite} there exist $C,c>0$ and $t_i\to\infty$ with
+\[
+ \rho(t)\le C h(b(t))\quad(t\gg1),\qquad
+ c h(b(t_i))\le \rho(t_i).
+\]
+Write $d_Z(b)=\dist(b,Z)$ for any nonempty closed lower-dimensional definable $Z\subset\R^k$. By \eqref{eq:thin},
+\[
+ 0<h(b(t_i))\le \rho(t_i)/c\to0,\qquad
+ 0<\frac{h(b(t_i))}{d_Z(b(t_i))}
+ \le\frac{\rho(t_i)}{c\,d_Z(b(t_i))}\to0 .
+\]
+Since both $h$ and $h/d_Z$ have limits along $\bq$, we obtain $h\to0$ and $h=o(d_Z)$ along $\bq$.
+
+\step{Case 2.}
+If there is no such $h$, all positive definable germs fall into two classes,
+\begin{equation}\label{eq:gap}
+ \U=\{h:\rho/h(b)\to0\},\qquad
+ \LL=\{l:\limsup\rho/l(b)=+\infty\}.
+\end{equation}
+Both classes are closed under multiplication by positive constants. If $l\in\LL$, $h\in\U$ and $l/h$ has nonzero limit, then for some $c>0$ we eventually have
+\[
+       l(b)\ge c h(b),\qquad
+       0\le\frac{\rho}{l(b)}\le\frac1c\,\frac{\rho}{h(b)}\to0 ,
+\]
+a contradiction. Thus $l=o(h)$.
+
+Introduce an independent variable $r$ and let $\bp$ denote the comparison conditions
+\begin{equation}\label{eq:cut}
+ b\to\bq,\qquad r>0,\qquad
+ l(b)=o(r)\ (l\in\LL),\qquad r=o(h(b))\ (h\in\U).
+\end{equation}
+More precisely, $\bp$ is generated by the sets
+\[
+ \{(b,r): b\in D,\quad l_0(b)<r<h_0(b)\},
+ \qquad D\in\bq,\quad l_0\in\LL\cup\{0\},\quad h_0\in\U .
+\]
+For finitely many conditions, $\max_i l_i=o(\min_i h_i)$, so they can be realized simultaneously over the intersection of their base domains. For any definable $E$, list the finitely many dividing graphs in $r$ as in Section~\ref{sec:real}. Their order and signs are fixed along $\bq$. Every positive graph belongs to $\LL$ or $\U$. Include the graphs $0,1$. Membership in $E$ is fixed between the largest lower bound and the smallest upper bound. Thus exactly one of $E$ and its complement belongs to $\bp$. Restricting the base to make the graphs continuous shows that $\bp$ is full-dimensional. By \eqref{eq:thin},
+\[
+        1,d_Z\in\U,\qquad r\to0,\qquad r=o(d_Z)\quad\text{along }\bp .
+\]
+Here $r$ is an independent variable. The assertion $(b(t),\rho(t))\to\bp$ remains to be proved.
+
+In the two cases we consider the following pairs $(q,a)$ of parameters and scales, along $\bq$ and $\bp$, respectively,
+\[
+          (q,a)=(b,h(b))\quad\text{or}\quad (q,a)=((b,r),r).
+\]
+\begin{lemma}\label{lem:scale}
+For either pair $(q,a)$ and any definable scalar function $G(q)$ we have
+\begin{equation}\label{eq:scale}
+      a\norm{DG}\le C|G|,\qquad
+      a\norm{DG}=o(1)\quad\text{if }G\text{ is bounded}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In Case 1 apply Lemma~\ref{lem:log} and use $h=o(d_Z)$. In Case 2 the point is that for every $E\in\bp$, $B((b,r),r/2)\subset E$ along $\bp$. To see this, fix $A>0$. For any nonzero base germ $g$, \eqref{eq:log} gives
+\[
+ \sup_{|\tilde b-b|\le Ar} r\norm{D(\log|g|)(\tilde b)}
+ \le \frac{Cr}{\dist(b,Z)-Ar}=o(1),\qquad
+ \frac{g(\tilde b)}{g(b)}=1+o(1).
+\]
+Include the boundary of the sign region in $Z$. Moving $b$ and $r$ by at most $r/2$ each cannot cross any given finite list of positive dividing graphs. Thus every set selected by $\bp$ eventually contains the ball of radius $r/2$ about $(b,r)$. Apply this to the complement of the exceptional set in \eqref{eq:log} to get the first bound. For bounded $G$ its limit $G_0$ is finite. Apply the first bound to $G-G_0$ to get the second. For vector and matrix functions one argues componentwise.
+\end{proof}
+
+\unit{sec:param}{Differential estimates with parameters}
+
+Take $(q,a)$ as in Section~\ref{sec:cut}, so that $a>0$, $a\to0$ and \eqref{eq:scale} holds. Let $(q,y)$ vary over a definable set with uniformly bounded fibers $Y_q$. Let $G(q,y)$ be definable and differentiable on the region under consideration, and put $H=\norm{D_yG}$. Use tangential differentials on a sphere and ambient differentials on a closed ball. When restricting to a definable subset we retain the given definable differentials $D_qG,D_yG$ and require the chain rule along differentiable sections.
+
+\begin{lemma}\label{lem:param}
+Fix $C_0>0$. Under the preceding assumptions, uniformly for $y\in Y_q$,
+\begin{align}
+ a\norm{D_qG}&\le C(|G|+H),\label{eq:par}\\
+ a\norm{D_qG}&\le o(1)(1+H) \qquad (|G|\le C_0).\label{eq:bounded}
+\end{align}
+Moreover, there are finitely many bounded definable $C^1$ functions $g_j(q)$ such that, on putting
+\[
+                     R_g(v)=\sum_j |Dg_j[v]|,
+\]
+we have for all $y\in Y_q$ and all base directions $v$
+\begin{align}
+ |D_qG[v]|&\le C(1+H) R_g(v) &&(|G|\le C_0),\label{eq:dir}\\
+ |D_qG[v]|&\le C H R_g(v)   &&(G=0).\label{eq:zero}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Take any definable section $s(q)\in Y_q$ and set $G_s(q)=G(q,s(q))$. By full dimension we may restrict to an open set where $s$ and $G_s$ are differentiable. By \eqref{eq:scale},
+\[
+ a\norm{D_qG(q,s(q))}
+ \le a\norm{DG_s}+Ha\norm{Ds}
+ \le C|G_s|+o(1)H .
+\]
+If \eqref{eq:par} failed, the infimum over $y$ of $(|G|+H)/(a\norm{D_qG})$, taken where $\norm{D_qG}>0$, would tend to zero. Choose a definable section within $a$ of the infimum to get a contradiction. When $|G|\le C_0$, we have $a\norm{DG_s}=o(1)$. Choosing a section violating any fixed positive error bound gives the second estimate.
+
+To prove \eqref{eq:dir} and \eqref{eq:zero}, restrict $Y_q$ to $|G|\le C_0$ and $G=0$, respectively. Use the divisors $W=1+H$ and $W=H$, respectively. If $W=0$, \eqref{eq:par} gives $D_qG=0$. For fixed $q$ consider the linear forms $\eta_y=D_qG(q,y)/W(q,y)$ where $W(q,y)>0$. If there are no such $y$, the conclusion already holds. Their norms are bounded by $C/a$ by \eqref{eq:par}. Fix a basis $v_1,\ldots,v_d$. If $\sup_y|\eta_y(v_1)|>0$, choose $s_1$ definably so $|\eta_{s_1}(v_1)|$ is at least half that supremum. Eliminate the first direction by setting
+\[
+ \eta_y^{(1)}=\eta_y-\frac{\eta_y(v_1)}{\eta_{s_1}(v_1)}\eta_{s_1},
+ \qquad \eta_y^{(1)}(v_1)=0 .
+\]
+The coefficient has absolute value at most $2$. If the supremum is zero, set $\eta_y^{(1)}=\eta_y$. Repeat with the residual forms in successive directions. The final remainder vanishes. Substituting back yields finitely many definable sections $s_i$ with
+\[
+        |\eta_y(v)|\le C\sum_i|\eta_{s_i}(v)| \quad\text{for every }v .
+\]
+Each step tests whether a definable supremum vanishes. Full dimension allows all these choices and the $C^1$ regularity of the sections to hold on a common open set. By the chain rule,
+\[
+ |\eta_{s_i}(v)|\le |DG_{s_i}[v]|/W(q,s_i)+|Ds_i[v]|.
+\]
+In \eqref{eq:dir}, $G_{s_i}$ is bounded and $W\ge1$. In \eqref{eq:zero}, $G_{s_i}$ vanishes identically. Take as $g_j$ the components of the sections obtained in both cases, together with the $G_{s_i}$ from the first case.
+\end{proof}
+
+\unit{sec:metric}{The gradient equation in spherical and ball coordinates}
+
+Where $\rho>0$, set $r=\rho$ and $e=u/\rho$. The spherical coordinates are
+\[
+ q=(b,r),\qquad y=e\in S^{n-k-1},\qquad
+ T(q,y)=P(b)+r\mathcal{N}(b)y.
+\]
+Here $r$ is an independent horizontal coordinate. For a ball of prescribed radius $h(z)$, the direct rescaling $P(z)+h(z)\mathcal{N}(z)y$ introduces a mixed term $h\,\dd h\,\dd|y|^2$ in the metric. A tangential correction eliminates its leading part while preserving the parametrization of $|y|=1$.
+
+\step{Construction of ball coordinates.}
+Let $q=z$, $a=r=h(z)$, $A=DP$, $p=Dr$, $g_0=g(P)$ and $G=A\tr g_0 A$. Write differentials as columns in matrix formulas, and $|W|_0^2=W\tr g_0W$. For $T=P+rW$ the required orthogonality will follow from
+\begin{equation}\label{eq:contact}
+                 A\tr g_0W=-\tau p,\qquad |W|_0^2=1+2\tau .
+\end{equation}
+Shift in a direction tangent to the graph. For any fixed $M>1$ and $|y|\le M$ take
+\begin{equation}\label{eq:ball}
+ \begin{aligned}
+ X&=AG^{-1}p,\qquad \kappa=p\tr G^{-1}p=|X|_0^2,\\
+ W&=\mathcal{N}(z)y-\tau X,\qquad
+ \tau=\frac{|y|^2-1}{1+\sqrt{1-\kappa(|y|^2-1)}} .
+ \end{aligned}
+\end{equation}
+Assume $h\to0$ and $h=o(\dist(z,Z))$ for each closed lower-dimensional exceptional set. By \eqref{eq:log} applied to $h$, $p=o(1)$, so the radicand eventually exceeds $1/2$. We have $A\tr g_0X=p$ and $\mathcal{N}\tr g_0X=0$. Consequently
+\[
+ A\tr g_0 W=-\tau p,\qquad
+ |W|_0^2=|y|^2+\kappa\tau^2=1+2\tau .
+\]
+The expression in \eqref{eq:ball} works even at $\kappa=0$ and gives $\tau=0$ on $|y|=1$. Since the partial derivatives of $\tau$ in $\kappa,y$ are uniformly bounded, $D_yW=\mathcal{N}+o(1)$. The spherical coordinates satisfy \eqref{eq:contact} as well, with $A=(DP,0)$, $p=(0,1)$, $W=\mathcal{N}e$ and $\tau=0$.
+
+\step{The pullback metric.}
+In both cases set $a=r$ and $B=A\tr g_0 A+pp\tr$. On the sphere $B=\diag(G,1)$ and in the ball $B=G+pp\tr$. Both matrices and their inverses are uniformly bounded. Put $H_v=Av+(p\tr v)W$. For a horizontal velocity $v$ and fiber direction $w$,
+\[
+ D_qT[v]=H_v+rD_qW[v],\qquad D_yT[w]=rD_yW[w].
+\]
+In the first inner product below, \eqref{eq:contact} gives the coefficient $-2\tau+1+2\tau=1$ of $pp\tr$. Differentiating both identities in $w$ gives the second inner product,
+\[
+ \ip{H_v}{H_{v'}}_0=v\tr Bv',\qquad
+ \ip{H_v}{D_yW[w]}_0=-(p\tr v)D_y\tau[w]+(p\tr v)D_y\tau[w]=0 .
+\]
+
+Let $\xi$ list the entries of $q,A,p,\mathcal{N}$ and, in the ball, $X,\kappa$. They are bounded definable functions. Write $R(v)=\sum_j|D\xi_j[v]|$. The formulas and \eqref{eq:scale} give
+\[
+ |v|+|DA[v]|+|Dp[v]|+|D_qW[v]|\le C R(v),\qquad r R(v)=o(1)|v|.
+\]
+
+\begin{lemma}\label{lem:metric}
+Let $\widehat g=(DT)\tr g(T)DT$. In either coordinate system the following estimates hold uniformly in $y$ for all horizontal vectors $v$ and fiber tangent vectors $w$.
+\begin{equation}\label{eq:blocks}
+ \begin{aligned}
+ \norm{(\widehat g_{qq}-B)v}&\le CrR(v),&
+ \norm{\widehat g_{yq}v}&\le Cr^2 R(v),\\
+ \norm{\widehat g_{qy}w}&\le o(r)|w|,&
+ \norm{(\widehat g_{yy}-r^2\id)w}&\le o(r^2)|w| .
+ \end{aligned}
+\end{equation}
+After division of the vertical rows and columns by $r$ the resulting matrix is uniformly positive definite.
+\end{lemma}
+
+\begin{proof}
+Since $g(T)-g_0=O(r)$ and the leading mixed term vanishes, the mixed pairing is at most $Cr^2R(v)|w|$ in absolute value. Transpose for the reverse bound. The vertical block follows from $(D_yW)\tr g_0D_yW=\id+o(1)$. In the horizontal block we have to bound $r\ip{H_v}{D_qW[v']}_0$ by $CrR(v)|v'|$. The dependence on $v$, to be replaced later by the actual velocity, is essential. Differentiate \eqref{eq:contact} along $v'$ and cancel $D\tau$ to get
+\begin{align*}
+ \ip{H_v}{D_qW[v']}_0
+  ={}&-\ip{DA[v']v}{W}_0-\tau Dp[v']\tr v\\
+     &-Dg_0[v'](Av,W)-\tfrac12(p\tr v)Dg_0[v'](W,W).
+\end{align*}
+Symmetry of second derivatives gives $DA[v']v=DA[v]v'$ and $Dp[v']\tr v=Dp[v]\tr v'$. Thus the absolute value is at most $CR(v)|v'|$. Terms containing $rD_qW[v]$ already have the required bound. Dividing the vertical rows and columns by $r$ gives the uniformly positive matrix $\diag(B,\id)+o(1)$.
+\end{proof}
+
+On the sphere $w\perp e$. Equivalently, extend using $y/|y|$ near the sphere and add $r^2ee\tr$ to the vertical block. This gives positivity on the whole vector space. The added term annihilates the actual tangent velocity.
+
+\step{Equations of motion.}
+Write $F=f\circ T$ and put
+\[
+ d=a^{-2}|\grad_y F|,\qquad V_\xi=R(\dot q)=\sum_j|\dt\xi_j(q(t))|.
+\]
+Evaluating \eqref{eq:flow} on $DT(v,w)$ gives
+\[
+ \begin{pmatrix}
+ \widehat g_{qq}&\widehat g_{qy}\\
+ \widehat g_{yq}&\widehat g_{yy}
+ \end{pmatrix}
+ \binom{\dot q}{\dot y}=-\binom{D_qF}{\grad_yF}.
+\]
+Substituting \eqref{eq:blocks} in the two rows gives
+\begin{align*}
+ |\dot q+B^{-1}D_qF|&\le CaV_\xi+o(a)|\dot y|,\\
+ |\dot y+a^{-2}\grad_yF|&\le CV_\xi+o(1)|\dot y|.
+\end{align*}
+The second inequality first gives $|\dot y|\le 2d+CV_\xi$. Substitute back and restrict the parameter range to get
+\begin{equation}\label{eq:motion}
+ \begin{aligned}
+ |\dot q+B^{-1}D_qF|&\le Ca(d+V_\xi),\\
+ |\dot y+a^{-2}\grad_yF|&\le \tfrac18 d+CV_\xi .
+ \end{aligned}
+\end{equation}
+
+We next determine where the representation \eqref{eq:normal} can be replaced by ball coordinates. Assume that $h$ satisfies the hypotheses following \eqref{eq:ball}.
+
+\begin{lemma}\label{lem:inverse}
+Fix $0<M_0<M$. For all sufficiently large $t$ with $|u(t)|\le M_0h(b(t))$, the equation $T(z,y)=x(t)$ admits a local $C^1$ inverse branch near $(b,u/h(b))$, and
+\begin{equation}\label{eq:inverse}
+ z-b=o(h(b)),\quad z\to\bq,\quad
+ y=u/h(b)+o(1),\quad
+ |u|=h(b)\ \Longrightarrow\ (z,y)=(b,u/h(b)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $z=b+h(b)\zeta$ and $y_0=u/h(b)$. On $|\zeta|\le1$ the point $z$ crosses no prescribed base boundary. From $Dh=o(1)$ and $h(|DA|+|D\mathcal{N}|)=o(1)$ we have uniformly
+\[
+ h(z)/h(b)=1+o(1),\quad A(z)-A(b)=o(1),\quad \mathcal{N}(z)-\mathcal{N}(b)=o(1).
+\]
+Thus on $|\zeta|\le1,\ |y|\le M$,
+\[
+ \mathcal T_b(\zeta,y)=\frac{T(b+h(b)\zeta,y)-P(b)}{h(b)}
+        = A(b)\zeta+\mathcal{N}(b)y+o_{C^1}(1).
+\]
+Indeed the derivative blocks are $A(z)+Wp\tr+h(z)D_zW$ and $h(z)D_yW/h(b)$. Put $J_b=(A(b),\mathcal{N}(b))$. On a fixed ball about $(0,y_0)$ of radius less than $\min(1,M-M_0)$, the map
+\[
+         w\longmapsto w+J_b^{-1}(\mathcal{N}(b)y_0-\mathcal T_b(w))
+\]
+has derivative $o(1)$ and moves the center by $o(1)$. The contraction theorem gives a unique nearby solution with $\zeta=o(1)$ and $y=y_0+o(1)$. This solution is locally $C^1$ by the inverse function theorem. As $|z-b|=o(h(b))$, the points $z$ and $b$ eventually lie on the same side of each definable boundary in the base. If $|y_0|=1$ then $\tau=0$ in \eqref{eq:ball}, so $(0,y_0)$ itself solves the equation.
+\end{proof}
+
+\unit{sec:levels}{Reference values, groups and strict descent}
+
+In this section and the next two we treat the sphere and the closed ball together. For the velocity we use \eqref{eq:motion} and for parameter derivatives the estimates of Lemmas~\ref{lem:scale} and~\ref{lem:param}. The fiber $Y$ is a fixed closed ball or unit sphere. The potential $F$ and its fiber gradient are continuous. The matrix $B$ is symmetric positive definite, with $B,B^{-1}$ uniformly bounded. All parameter conditions are imposed along the relevant $\bq$ or $\bp$. We use \eqref{eq:motion} only when the parameter is in the chosen region.
+
+We first choose finitely many reference values so that the distance from $F$ to one of them is bounded by a multiple of the fiber gradient. On each nonempty level $\{y\in Y:F(q,y)=z\}$ choose a point $v(q,z)$ minimizing $|\grad_y F|$. Compactness and continuity give the minimum. By the choice and subdivision procedure in Section~\ref{sec:real}, arrange the extremes of the range, endpoints of gaps, isolated values and the additional reference values needed below as
+\[
+         c_0(q)<c_1(q)<\cdots<c_N(q),\qquad
+         c_0=\min_Y F,\quad c_N=\max_Y F .
+\]
+Each open strip $c_i<z<c_{i+1}$ is entirely missed or entirely attained. On an attained strip require $v$ to be differentiable, with each $v_\nu$ monotone in $z$ and $|\partial_z v_\nu|$ monotone as well. A finite subdivision suffices. Indeed the exceptional set for differentiability has empty interior, so over a generic base point it lies on finitely many graphs. Subdivide further according to derivative signs. Fix the order of the reference values, discard ties and restrict to a common open base on which they are $C^1$. If $N=0$ there is a single potential value.
+
+For $z=F(q,y)$ in an open strip, differentiate $F(q,v(q,z))=z$ to obtain
+\[
+ 1=\ip{\grad_y F(q,v)}{\partial_z v}
+ \le |\grad_y F(q,y)|\,\sum_\nu|\partial_z v_\nu|.
+\]
+Set $s=\min(z-c_i,c_{i+1}-z)$. For each $\nu$ take an interval of length $s/2$ with endpoint $z$ on which $|\partial_z v_\nu|$ is at least its value at $z$. The mean value theorem gives $(s/2)|\partial_z v_\nu|\le2\sup_Y |y|$. Consequently for every $y\in Y$,
+\begin{equation}\label{eq:mark}
+      \min_j|F(q,y)-c_j(q)|\le C|\grad_yF(q,y)|=Ca^2d.
+\end{equation}
+At a reference value the left side vanishes.
+
+\step{Splitting at a largest adjacent gap.}
+Let $L_j=-B^{-1}Dc_j$ and write $L_jg=Dg[L_j]$. We shall approximate the horizontal velocity $\dot q$ by $L_j$ when $F$ is close to $c_j$. Start with all indices. For any consecutive block $J=[l,s]\cap\mathbb Z$, put
+\[
+ w=\frac{c_s-c_l}{a^2},\qquad
+ \Delta_i=c_{i+1}-c_i,\qquad w_i=\frac{\Delta_i}{a^2}.
+\]
+If $l<s$ and $j,j'\in J$, applying \eqref{eq:scale} to $c_j-c_{j'}$ gives
+\begin{align*}
+ |L_j-L_{j'}|&\le C |c_j-c_{j'}|/a\le C a w,\\
+ |(L_j-L_{j'})g|&=o(w) &&(g\text{ bounded}),\\
+ \big|(L_j-L_{j'})(\log|\psi|)\big|&\le C_\psi w &&(\psi\text{ a nonzero definable germ}).
+\end{align*}
+Here $g$ is bounded and definable, and $\psi$ is nonvanishing on the selected parameter region.
+
+Stop at a singleton. Also stop if there are a bounded definable $g_*$ and an index $j\in J$ with $w\le C|L_jg_*|$. The $o(w)$ difference above makes the same $g_*$ work at every index in the block. Otherwise for each bounded $g$ and each $j\in J$, the limit of $|L_j g|/w$ must be zero. In that case choose the largest adjacent gap $\Delta_i$, split between $i$ and $i+1$, and repeat on both children. The procedure terminates since the number of indices is finite. At each split $w\le Nw_i$, so
+\begin{equation}\label{eq:split}
+   L_jg=o(w_i),\qquad
+   \big|(L_j-L_{j'})(\log|\psi|)\big|\le C_\psi w_i\qquad(j,j'\in J).
+\end{equation}
+In \eqref{eq:split}, $J$ denotes the entire block before the split and the first estimate holds for each fixed bounded definable $g$.
+
+We call the terminal blocks groups. At each split choose a fixed $\beta_i\in[1/3,2/3]$ and use the level
+\[
+ m_i=c_i+\beta_i\Delta_i,\qquad
+ L_m=-B^{-1}Dm_i=(1-\beta_i)L_i+\beta_iL_{i+1}.
+\]
+
+\begin{lemma}\label{lem:cross}
+Fix $\beta_i\in[1/3,2/3]$. There are a definable open set $U_0$ belonging to the relevant ultrafilter $\bq$ or $\bp$ and $c>0$ such that along any curve satisfying \eqref{eq:motion}, for every split $i$,
+\[
+ q\in U_0,\quad F=m_i
+ \quad\Longrightarrow\quad d\ge c w_i>0,\qquad \dt(F-m_i)<0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $H=F-m_i$. At $H=0$ the distance to the nearest reference value is at least $\Delta_i/3$. By \eqref{eq:mark}, \eqref{eq:par} and \eqref{eq:motion}, in turn,
+\[
+ d\ge c w_i>0,\qquad a|D_qH|\le Ca^2d,\qquad
+ |\dot q-L_m|\le Ca(d+V_\xi).
+\]
+Apply \eqref{eq:zero} to $H$ and combine its bounded tests with $\xi$ in a list $\eta$. By \eqref{eq:split} and $a|D\eta_j|=o(1)$,
+\[
+ V_\xi\le V_\eta=\sum_j|D\eta_j[\dot q]|
+ \le \sum_j|L_m\eta_j|+o(1)(d+V_\xi)
+ =o(w_i)+o(1)(d+V_\xi).
+\]
+Absorb $o(1)V_\xi$ into the left side to obtain $V_\eta=o(d)$. Hence
+\begin{equation}\label{eq:cross}
+ \dot H=D_qH[\dot q]+D_y F[\dot y]
+ \le |\grad_yF|\big(CV_\eta-\tfrac78 d+CV_\xi\big)<0 .
+\end{equation}
+In particular, the sign changes from positive to negative at each zero. Continuity precludes a second zero.
+\end{proof}
+
+Thus while the parameter stays in the region of validity, $F$ can only pass from higher groups to lower ones. Assign equality at a separating level to the lower group. The groups are independent of the $\beta_i$, a fact we shall use when choosing the interior levels in Section~\ref{sec:inside}.
+
+\unit{sec:block}{Variation estimates within a group}
+
+Fix the groups and the coefficients $\beta_i$ of Section~\ref{sec:levels}. For each group $J$ choose $j\in J$ and write $L=L_j$.
+
+\begin{proposition}\label{prop:length}
+Given finitely many nonzero definable germs $\psi(q)$, there are a definable open set $U_0$ belonging to the relevant ultrafilter $\bq$ or $\bp$ and constants $C,C_\psi>0$ with the following property. Suppose $(q(t),y(t))$ satisfies \eqref{eq:motion} on a closed interval $I$ with $q(I)\subset U_0$. If $F(q(t),y(t))$ stays in one group throughout $I$, then
+\begin{equation}\label{eq:targets}
+ \int_I|\dot y|\,\dd t\le C,\qquad
+ \int_I\left|\dt\log|\psi(q(t))|-L\log|\psi|\right|\dd t\le C_\psi .
+\end{equation}
+The same $U_0$ may be used in Lemma~\ref{lem:cross}. The constants are independent of $I$.
+\end{proposition}
+
+\begin{proof}
+We first estimate $\dot q-L$. A separating level lies in the middle third of its gap. If the reference value nearest to $F$ is outside the group, the inner endpoint of that gap is at most twice as far away as the outer endpoint. Use \eqref{eq:mark} to find a nearby reference value in the group, then add the width of the entire group to obtain
+\[
+ |F-c_j|\le Ca^2d+a^2 w .
+\]
+Applying \eqref{eq:par} to $F-c_j$ and using \eqref{eq:motion}, we obtain
+\begin{align}
+ a|D_q(F-c_j)|&\le C(|F-c_j|+a^2d)\le Ca^2(d+w),\notag\\
+ |\dot q-L|&\le |\dot q+B^{-1}D_qF|+\norm{B^{-1}}\,|D_q(F-c_j)|
+              \le Ca(d+w+V_\xi).\label{eq:approx}
+\end{align}
+For a singleton take $w=g_*=0$. Otherwise the stopping rule supplies a $g_*$ with $w\le C|Lg_*|$.
+
+To estimate $V_\xi$, take any finite list $\mathcal G$ of bounded definable functions and include the components of $\xi$ and the witness $g_*$. Each $Lg$ for $g\in\mathcal G$ has a fixed sign $\sigma_g$ on a common selected open set. Along the motion write $\dot g=Dg[\dot q]$ and put
+\[
+ S=\sum_g |Lg|,\qquad V=\sum_g|\dot g|,\qquad
+ D=\sum_g|\dot g-Lg|,\qquad \Phi=\sum_g\sigma_g g .
+\]
+The point is that $\Phi$ is bounded, while the main part of $\dot\Phi$ is a sum of \emph{absolute values}. By the triangle inequality and \eqref{eq:approx},
+\begin{align*}
+ w&\le CS,\qquad V_\xi\le V\le S+D,\qquad
+ \dot\Phi\ge S-D,\\
+ D&\le \sum_g\norm{Dg}\,|\dot q-L|
+ \le o(1)(d+w+V_\xi)\le o(1)(d+S+D).
+\end{align*}
+Thus for any small $\delta>0$ we can restrict the open set so that $D\le\delta(d+S)$ and hence
+\begin{equation}\label{eq:budget}
+            V\le 2S+\delta d,\qquad \dot\Phi\ge S/2-\delta d .
+\end{equation}
+In the next section we construct a second bounded function whose decrease along the trajectory will give a bound for $\int_I d\,\dd t$. The role of $\Phi$ is to absorb the term in $S$ in that estimate.
+
+\unit{sec:length}{Length estimates on compact fibers}
+
+Let $v(q,z)$ be the section minimizing the norm of the fiber gradient in Section~\ref{sec:levels}. In each attained open strip $c_i<z<c_{i+1}$ put
+\[
+ P_i(q,z)=\sum_\nu |v_\nu(q,z)-v_\nu(q,c_i+)|.
+\]
+Extend by zero on the left and by the full increment on the right, using one-sided limits at the ends. Set $P_i=0$ on a gap of the range. Each component is monotone and bounded in its strip, so the increments are uniformly bounded. Define
+\begin{equation}\label{eq:psi}
+        \Psi(q,z)=\frac{z-c_0(q)}{1+c_N(q)-c_0(q)}
+                       +\sum_{i=0}^{N-1}P_i(q,z).
+\end{equation}
+The linear term makes $\Psi$ strictly increasing on the entire line and handles gaps and $N=0$. On $c_0\le z\le c_N$ we have $0\le\Psi\le C$. The one-sided limits are definable and generically $C^1$ in the base. At a moving endpoint, bound the values between those on continuous sections on its two sides, then move the sections toward the endpoint. Monotonicity gives joint continuity.
+
+Put $A=\partial_z\Psi>0$ on open strips. Differentiating the monotone components and using the choice of a minimum-gradient point gives
+\[
+ A(q,z)\ge\sum_\nu|\partial_z v_\nu(q,z)|,\qquad
+ A(q,F)|\grad_y F|\ge1 .
+\]
+The second inequality is used only when $F$ lies in an open strip. With $U=\Psi(q,F)$ and $\zeta=a^2A(q,F)$,
+\[
+           \grad_y U=A\grad_y F,\qquad |\grad_y U|=\zeta d\ge1 .
+\]
+
+Apply \eqref{eq:dir} to the bounded function $U$. Combine the resulting tests, $\xi$ and $g_*$ in a fixed finite list $\mathcal G_0$, and set $B_0=\sum_{g\in\mathcal G_0}|Lg|$. First use \eqref{eq:budget} for this list, giving $w+V_\xi\le C B_0+o(1)d$. Split $\dot q$ into $L$ and its error. By \eqref{eq:bounded} and \eqref{eq:approx},
+\begin{align*}
+ |D_qU[L]|&\le C(1+\zeta d)B_0,\\
+ |D_qU[\dot q-L]|&\le o(1)(1+\zeta d)(d+w+V_\xi),\\
+ D_yU[\dot y]&\le\zeta d(-\tfrac78d+C V_\xi).
+\end{align*}
+Since $1+\zeta d\le2\zeta d$, on a smaller neighborhood these combine to give
+\begin{equation}\label{eq:u}
+           \dot U\le\zeta d(-\tfrac12 d+C B_0).
+\end{equation}
+\step{The truncated primitive.}
+To control the possibly unbounded factor $\zeta$ in \eqref{eq:u}, construct a bounded definable function $\Omega(q,v)$ satisfying
+\begin{equation}\label{eq:omega}
+ \partial_v\Omega(q,\Psi(q,z))=\frac1{\max(1,a^2 B_0 A(q,z))}.
+\end{equation}
+Here $v$ denotes scalar height. Set $b_0=a^2 B_0$ and construct $\Omega$ on $0\le v\le\Psi(q,c_N(q))$. If $b_0$ vanishes on the selected parameter region take $\Omega=v$. Otherwise restrict to $b_0>0$. The positive linear slope in \eqref{eq:psi} and boundedness of the $P_i$ make $\Psi(q,\cdot)$ a strictly increasing bijection of $\R$. Its inverse $Z(q,v)$ is continuous by strict monotonicity and joint continuity, and $Z_v=1/A$ on open strips. The desired slope is $\min(1,Z_v/b_0)$. Subdivide finitely according to the sign of $Z_v-b_0$ and restrict to an open base where the dividing functions and their images under $Z$ are $C^1$. Set $\Omega(q,0)=0$. For a substrip with left endpoint $\theta(q)$ put
+\[
+ \Omega(q,v)-\Omega(q,\theta)=
+ \begin{cases}
+ v-\theta,& Z_v\ge b_0,\\
+ (Z(q,v)-Z(q,\theta))/b_0,& Z_v<b_0 .
+ \end{cases}
+\]
+This constructs the primitive using only definable operations. Its slope is between zero and one, giving a uniform bound on the relevant range. At a new switch the formulas agree in value and vertical derivative. Differentiating their common value along the switching graph gives equality of the horizontal derivatives as well. For the original endpoints $s_i(q)=\Psi(q,c_i(q))$,
+\[
+ |\Omega(q,v)-\Omega(q,s_i(q))|\le |v-s_i(q)|.
+\]
+The endpoint values are definable and may be taken $C^1$ on a common open base. This bound then gives joint continuity at the endpoints.
+
+Let $R=\max(1,\zeta B_0)$ and $C_1=(C+1/8)^2$. Since $\zeta B_0\le R\le1+\zeta B_0$,
+\begin{align*}
+ &(-d/8+C_1 B_0)R-\zeta d(-d/2+C B_0)\\
+ &\quad\ge \zeta\big(d/2-(C+1/8)B_0\big)^2
+                  +(d/4)(\zeta d-1/2)\ge0.
+\end{align*}
+Thus $\dot U/R\le-d/8+C_1B_0$. Define
+\[
+       W(t)=\Omega(q(t),U(t)),\qquad
+       W_i(q)=\Omega(q,\Psi(q,c_i(q))).
+\]
+In an open strip apply \eqref{eq:dir} to $\Omega$ and use $|\partial_v\Omega|\le1$ to get $|D_q\Omega[\dot q]|\le CV$. Here $\mathcal G$ is obtained by adding the new tests, the endpoint values $W_i$ and the functions used in the next step to $\mathcal G_0$. The function $B_0$ used in constructing $\Omega$ is still the one defined by $\mathcal G_0$. Now $B_0\le S$. By \eqref{eq:budget} for the enlarged list,
+\begin{equation}\label{eq:drop}
+          \dot W=\dot U/R+D_q\Omega[\dot q]\le -d/16+K S .
+\end{equation}
+We can fix $K\ge1$ and choose $\delta$ sufficiently small after the constants have been determined.
+
+\step{Repeated contact with a reference value.}
+Let $E_i=\{t:F(q(t),y(t))=c_i(q(t))\}$. Suppose $E_i$ accumulates from the right at $t\in E_i$. Then $H=F-c_i$ along the orbit has derivative zero at $t$. Apply \eqref{eq:zero} on $H=0$, adding its tests to the list $\mathcal G$ above. By \eqref{eq:motion},
+\[
+       0=\dot H\le|\grad_yF|(-\tfrac78 d+C V).
+\]
+Cancel the gradient factor when nonzero. If it vanishes then $d=0$. Either way $d\le CV\le C'(S+\delta d)$, hence $d\le C''S$. On $E_i$ the value of $W$ agrees exactly with $W_i(q(t))$. Taking difference quotients along a sequence of contacts on the right gives
+\[
+ \underline D_+ W(t):=\liminf_{s\downarrow0}\frac{W(t+s)-W(t)}s
+ \le \dt W_i(q(t))\le V\le -d/16+K S ,
+\]
+enlarging $K$ in the last step. This places no finiteness assumption on the set of contacts.
+
+\step{Integral comparison.}
+Take $\alpha=1/16$ and $\delta\le\alpha/(8K)$ in \eqref{eq:budget}. On a closed interval $[t_0,t_1]$ spent in one group put
+\[
+     P(t)=4K\Phi(q(t))-\frac{\alpha}{2}\int_{t_0}^{t}(d+S)\,\dd s .
+\]
+Since $d+S$ is continuous,
+\[
+ P'\ge 2KS-\tfrac\alpha2 d-\tfrac\alpha2(d+S)
+    \ge-\alpha d+K S.
+\]
+Thus $W-P$ is nonincreasing on open intervals off the contact set. This set is a finite union of closed sets, so each right accumulation point is a right accumulation point of some $E_i$. At a contact isolated on the right, continuity and monotonicity on the next open interval give the same lower right derivative bound. Consequently $\underline D_+(W-P)\le0$ everywhere except at the right endpoint.
+
+A continuous function $Z$ with this property is nonincreasing. Otherwise there are $a<b$ and $\epsilon>0$ with $Z(b)-\epsilon b>Z(a)-\epsilon a$. The minimum of $Z(t)-\epsilon t$ on $[a,b]$ is attained before $b$, where its lower right derivative must be nonnegative, a contradiction. Apply this to $W-P$ to get
+\begin{equation}\label{eq:length}
+ \frac\alpha2\int_{t_0}^{t_1}(d+S)\,\dd t
+ \le W(t_0)-W(t_1)+4K\big(\Phi(q(t_1))-\Phi(q(t_0))\big)\le C .
+\end{equation}
+The right side uses only endpoint values of bounded functions. Combine \eqref{eq:motion}, \eqref{eq:budget} and $w\le CS$ to get $\int(d+w+V_\xi+|\dot y|)\,\dd t\le C$. Finally, \eqref{eq:scale} and \eqref{eq:approx} give
+\[
+ \left|\dt\log|\psi|-L\log|\psi|\right|
+ \le\frac{\norm{D\psi}}{|\psi|}\,|\dot q-L|
+ \le C_\psi(d+w+V_\xi).
+\]
+Integration gives \eqref{eq:targets}. The argument requires only finitely many restrictions to definable open sets. Intersecting them with the open set of Lemma~\ref{lem:cross} gives the set $U_0$ of Proposition~\ref{prop:length}.
+\end{proof}
+
+In particular, if the parameters converge to the corresponding $\bq$ or $\bp$, the group stabilizes on a tail by \eqref{eq:cross}. By uniformity in $t_1\ge t_0$ in \eqref{eq:targets},
+\[
+ \int_{t_0}^{\infty}|\dot y|\,\dd t
+   =\sup_{t_1\ge t_0}\int_{t_0}^{t_1}|\dot y|\,\dd t<\infty,\qquad
+ |y(t_2)-y(t_1)|\le\int_{t_1}^{t_2}|\dot y|\,\dd t\quad(t_2\ge t_1).
+\]
+Thus $y(t)$ converges.
+
+\unit{sec:radius}{Choice of a comparison radius}
+
+We first exclude Case 1 of Section~\ref{sec:cut}. If \eqref{eq:finite} holds, take $\limsup\rho/h<M_0<M$ with $M>1$. By Lemma~\ref{lem:inverse}, on a whole tail
+\[
+        x=T(z,y),\qquad z\to\bq,\qquad y=u/h(b)+o(1),\qquad |y|\le M .
+\]
+Use $q=z$, $a=h(z)$ and $B=G+Dh(Dh)\tr$ from Section~\ref{sec:metric} on the closed ball. Since $z\to\bq$, Lemma~\ref{lem:cross} and Proposition~\ref{prop:length} imply that $y$ has finite length. Thus $u/h(b)$ has a limit $v$ with $|v|=\limsup\rho/h>0$. This is precisely \eqref{eq:reject1}, excluded by Proposition~\ref{prop:normal}.
+
+\step{Orders of positive germs.}
+Assume \eqref{eq:gap} and $\LL\ne\varnothing$. To prove $\rho/l\to+\infty$ for each $l\in\LL$ it suffices to prove $\rho>l(b)$ eventually, then replace $l$ by each of its positive multiples.
+Along $\bq$ identify positive germs up to $\asymp$. Their orders of magnitude are totally ordered since ratios have limits.
+
+\begin{lemma}\label{lem:orders}
+There are positive definable $C^2$ germs $\chi_1,\ldots,\chi_k$ such that for each positive definable germ $h$ one can find $\lambda\in\R^k$ with $h\asymp H_\lambda$, where
+\begin{equation}\label{eq:monomial}
+ H_\lambda(b)=\prod_{\nu=1}^{k}\chi_\nu(b)^{\lambda_\nu},
+ \qquad
+ \ell_\lambda=D\log H_\lambda=\sum_{\nu=1}^{k}\lambda_\nu D\chi_\nu/\chi_\nu .
+\end{equation}
+If $G(b,\eta)$ is jointly definable, the orders of the nonzero germs $|G(\cdot,\eta)|$ form a finite set as $\eta$ ranges over all real parameter tuples.
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $k$. For $k=0$ all positive germs have the order of $1$. Write $b=(b',s)$ with $b'\in\R^{k-1}$. The projection of $\bq$ to the $b'$-space is full-dimensional, since otherwise $\bq$ would contain the product of a lower-dimensional set with $\R$.
+
+By \eqref{eq:prep}, any positive definable germ $h$ satisfies
+\[
+          h(b',s)\asymp A(b')|s-\theta(b')|^\alpha,\qquad A>0,\quad\alpha\in\R .
+\]
+If each $|s-\theta(b')|$ is comparable to a positive germ in $b'$ alone, the induction hypothesis suffices. Otherwise take such a distance $|s-\theta_0(b')|$ of new order as $\chi_k$. For any $\theta\ne\theta_0$, the difference $|\theta-\theta_0|$ depends only on $b'$. Hence
+\[
+ \frac{|\theta-\theta_0|}{|s-\theta_0|}\longrightarrow 0\ \text{or}\ +\infty,\qquad
+ |s-\theta|\sim\max(|s-\theta_0|,|\theta-\theta_0|).
+\]
+Here $\sim$ means that the ratio tends to one. Thus at most one new factor is needed, the others being supplied by induction. Complete the list to $k$ terms with $1$ if necessary and use full dimension to take $C^2$ representatives.
+
+For the second assertion apply \eqref{eq:prep} in $s$ with parameters $(b',\eta)$. On the selected piece we have
+\[
+ |G(b',s,\eta)|\asymp |A(b',\eta)|\,d_\eta^\alpha,\qquad
+                 d_\eta=|s-\theta(b',\eta)|.
+\]
+By induction the nonzero germs of $|A(b',\eta)|$ and of $|\theta(b',\eta)-\theta(b',\eta')|$ have only finitely many orders. Each $d_\eta$ is a positive germ since the graph of a fixed center has lower dimension. If $d_{\eta'}=o(d_\eta)$ then
+\[
+ d_\eta-d_{\eta'}\le|\theta(b',\eta)-\theta(b',\eta')|
+                    \le d_\eta+d_{\eta'} .
+\]
+Thus every order of $d_\eta$ except possibly a single smallest one occurs among the center differences. There are only finitely many pieces and fixed exponents.
+\end{proof}
+
+In \eqref{eq:monomial} the expression $\ell_\lambda$ is linear in $\lambda$, hence jointly definable in $(b,\lambda)$. We use $H_\lambda$ itself only after fixing the exponents.
+
+\begin{proposition}\label{prop:transfer}
+Let $l\in\LL$. Given a finite family of definable sets $E\subset\R^k\times\R\times\R^k$, there exist $\lambda\in\R^k$ and $C>0$ such that $h=CH_\lambda\in\LL$, $h>l$ along $\bq$, and the following hold simultaneously for every member $E$ with $\{(b,r):(b,r,\lambda)\in E\}\in\bp$.
+\begin{equation}\label{eq:transfer}
+ \begin{aligned}
+ &(z,h(z),\lambda)\in E &&\text{along }\bq,\\
+ &\rho(t)\ge h(b(t))\ \Longrightarrow\
+          (b(t),\rho(t),\lambda)\in E &&\text{for all sufficiently late }t .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+List all dividing graphs in $r$ over the base $(b,\lambda)$. For each fixed $\lambda$, use $\bq$ and \eqref{eq:cut} to select the open interval belonging to $\bp$
+\[
+              \theta_-(b,\lambda)<r<\theta_+(b,\lambda).
+\]
+Include $0,1$ among the dividing graphs. The lower endpoint is zero or belongs to $\LL$, and the upper one belongs to $\U$. The choice of interval may depend on $\lambda$. All possible positive lower endpoints still come from finitely many jointly definable functions, so they have only finitely many orders by Lemma~\ref{lem:orders}.
+
+Include $l$ among these orders and take the largest. By \eqref{eq:monomial} choose $H_\lambda$ of that order. With $\lambda$ fixed, take $C>0$ sufficiently large and set $h=CH_\lambda$. Then $h\in\LL$ and along $\bq$,
+\[
+          \max(l,\theta_-(b,\lambda))<h(b)<\theta_+(b,\lambda).
+\]
+The upper bound follows from $h\in\LL$ and $\theta_+\in\U$. Along the original trajectory we also have $\rho<\theta_+(b,\lambda)$ eventually. On the selected interval, membership in each $E$ is fixed along $\bq$. Both assertions of \eqref{eq:transfer} follow.
+\end{proof}
+
+\unit{sec:inside}{Extension of spherical levels to the interior}
+
+On the sphere take $q=(b,r)$, $a=r$, $B=\diag(G,1)$ and the potential $F=f(P(b)+r\mathcal{N}(b)e)$. Carry out the grouping of Section~\ref{sec:levels} along $\bp$. Use the first index of each group as its representative. For a provisionally fixed $\lambda$ write
+\begin{equation}\label{eq:rate}
+ J_j(\lambda)=\frac{(L_j)_r}{r}-\ell_\lambda\tr(L_j)_b
+             =L_j\log\!\left(\frac{r}{CH_\lambda(b)}\right).
+\end{equation}
+This expression is independent of $C>0$ and is jointly definable in $(b,r,\lambda)$.
+
+Fix a split at $i$ and abbreviate
+\[
+ \Delta=c_{i+1}-c_i,\quad w=\Delta/r^2,\quad
+ m=c_i+\beta\Delta,\quad L_m=(1-\beta)L_i+\beta L_{i+1}.
+\]
+We extend only those splits for which
+\begin{equation}\label{eq:active}
+                         |J_i(\lambda)|=O(w)\quad\text{along }\bp .
+\end{equation}
+Suppose a split first separates two representatives $j,j'$ with $J_j>0$ and $J_{j'}<0$. The indices $j,j',i$ belong to the same block just before this split. Apply \eqref{eq:split} to $r,\chi_1,\ldots,\chi_k$ to get
+\[
+ |J_i|\le |J_i-J_j|+|J_j|
+        \le |J_i-J_j|+|J_j-J_{j'}|\le C_\lambda w .
+\]
+For any split satisfying \eqref{eq:active}, it follows from \eqref{eq:split} that
+\[
+ |J_{i+1}|\le |J_i|+|J_{i+1}-J_i|=O(w),\qquad
+ L_m g=(1-\beta)L_i g+\beta L_{i+1}g=o(w)
+\]
+for each bounded definable $g$.
+
+To extend $m$, treat $(z,r)$ as independent variables, still under \eqref{eq:cut}, with $z$ in place of $b$. In \eqref{eq:ball} take
+\[
+ p=r\ell_\lambda,\qquad \iota v=(v,p\tr v),\qquad
+ D^*U[v]=DU[\iota v]=D_zU[v]+\partial_r U\,p\tr v .
+\]
+This differentiates along the graph $\tilde r=CH_\lambda(\tilde z)$ through $(z,r)$, using the value of $C$ that makes it pass through that point. For every fixed $\lambda$, Section~\ref{sec:cut} gives
+\[
+ p=o(1),\quad \norm{\iota}\le 1+|p|,\quad
+ D^*p=r(D\ell_\lambda+\ell_\lambda\ell_\lambda\tr).
+\]
+The last matrix is symmetric. We can therefore use \eqref{eq:scale}, \eqref{eq:zero} in direction $\iota v$, and the cancellation in Lemma~\ref{lem:metric} still holds. The leading horizontal block in the ball is $B_*=G+pp\tr=\iota\tr B\iota$. Write $\widehat F=f(T(z,r,\lambda,y))$ for the interior potential with $|y|\le2$. Below $\widehat g$ denotes the pullback using $(D^*,D_y)$.
+
+Write $\mathcal D=(D^*,D_y)$ and $H=\widehat F-m$.
+For every split $i$ and $\beta\in[1/3,2/3]$, let $E_{i,\beta}(z,r,\lambda)$ denote the following condition. We require $r>0$, differentiability of $m$ at $(z,r)$ and, for every $|y|\le2$, a radicand of at least $1/2$ in \eqref{eq:ball}, invertibility of $G$ and $\widehat g$, and
+\[
+     H=0\quad\Longrightarrow\quad
+         \mathcal D H[-\widehat g^{-1}\mathcal D\widehat F]<0 .
+\]
+By construction $E_{i,\beta}$ is jointly definable in $(z,r,\lambda)$.
+
+\begin{proposition}\label{prop:descent}
+For each split $i$ there is a finite set $B_i\subset[1/3,2/3]$ such that for every fixed $\lambda$ satisfying \eqref{eq:active} one can choose $\beta\in B_i$ with
+\[
+            \{(z,r):E_{i,\beta}(z,r,\lambda)\}\in\bp .
+\]
+\end{proposition}
+
+\begin{proof}
+We first estimate the horizontal velocity of the separating level. Let $V=-B_*^{-1}D^*m$. Since $BL_m=-Dm$, for any $v$,
+\[
+       \ip{\iota V-L_m}{\iota v}_{B}
+       =\ip{B_*V+D^*m}{v}=0 .
+\]
+Thus $\iota V$ is the orthogonal projection of $L_m$ onto the tangent plane of the radius graph. Changing the last component alone brings $L_m$ to this plane. The required change has size
+\[
+ |(L_m)_r-p\tr(L_m)_b|
+   =r|(1-\beta)J_i+\beta J_{i+1}|\le Crw .
+\]
+By uniform equivalence of the metrics and \eqref{eq:scale}, for each bounded definable $g$,
+\begin{equation}\label{eq:slow}
+ |\iota V-L_m|\le Crw,\qquad
+ |D^*g[V]|\le|L_m g|+Crw\norm{Dg}=o(w).
+\end{equation}
+
+We next choose $\beta$ so that $|\grad_y\widehat F|$ is bounded below by a positive multiple of $\Delta$ on the interior level $\widehat F=m$. Set $Q=(\widehat F-c_i)/\Delta$. Repeat the argument for \eqref{eq:mark} with $(z,r,\lambda)$ as parameters. To include fixed $\lambda$ in exceptional parameter sets, subdivide each height axis separately using one-variable differentiability and monotonicity of the minimum-gradient selection. Each axis has finitely many exceptions and all tests are definable. Thus Section~\ref{sec:real} gives a uniform bound $N_0$ on the number of reference values. The mean value estimate uses only the radius $2$ and the dimension. We obtain $N_0$ reference values $\theta_j$, allowing repetitions, with
+\[
+        \min_j|Q-\theta_j|\le C|\grad_y Q| .
+\]
+Put $\epsilon=1/(9(N_0+1))$ and take
+\[
+ B_i=\{1/3+3s\epsilon:0\le s\le N_0,\ s\in\mathbb Z\}\subset[1/3,2/3].
+\]
+Each reference value is within distance strictly less than $\epsilon$ of at most one candidate. For fixed $\lambda$, $\bp$ decides this finite list of comparisons, so we can fix $\beta\in B_i$ at distance at least $\epsilon$ from every $\theta_j$. Thus at $H=\widehat F-m=0$,
+\begin{equation}\label{eq:lower}
+      |\grad_y\widehat F|=\Delta|\grad_yQ|\ge(\epsilon/C)\Delta,
+      \qquad d=r^{-2}|\grad_y\widehat F|\ge c w>0 .
+\end{equation}
+If the level is empty the assertion at its zeros is automatic.
+
+It remains to prove strict decrease in the negative gradient direction at each zero of $H$. Let $\hat v$ be the interior velocity of gradient descent, so that for each $Y=(s,t)$,
+\[
+               \widehat g(\hat v,Y)=-\mathcal D H[Y]-D^*m[s].
+\]
+Work at a point with $H=0$. Put $V_0=(V,0)$, $Z=\hat v-V_0$ and use $|Y|_r=|s|+r|t|$ to measure displacements. Since $B_*V=-D^*m$,
+\begin{align}
+ \widehat g(Z,Y)&=-\mathcal D H[Y]-E[Y],\notag\\
+ E[Y]&=\widehat g(V_0,Y)-\ip{B_*V}{s},\qquad
+ |E[Y]|\le CrR(V)|Y|_r=o(rw)|Y|_r .\label{eq:shift}
+\end{align}
+The last step applies \eqref{eq:slow} to the finite list in \eqref{eq:blocks}. By \eqref{eq:zero}, \eqref{eq:slow} and \eqref{eq:lower},
+\[
+ |\mathcal D H[V_0]|=|D^*H[V]|
+       \le C|\grad_y\widehat F|\,o(w)=o(r^2d^2).
+\]
+To compare the errors with the descent, first test \eqref{eq:shift} on $Y=(0,\phi)$ with $\phi=r^{-2}\grad_y\widehat F$, so $|\phi|=d$. The vertical block estimate gives
+\[
+ r^2d^2=|\mathcal D H[0,\phi]|
+ \le (1+o(1))|Z|_r\,r d+o(rw)\,r d .
+\]
+Since $d\ge c w>0$, divide by $rd$ and absorb the last term to obtain $rd\le4|Z|_r$. Now take $Y=Z$. Positivity of the rescaled metric gives
+\begin{align*}
+ \mathcal D H[\hat v]
+  &=\mathcal D H[V_0]-\widehat g(Z,Z)-E[Z]\\
+  &\le o(r^2d^2)-c_0 |Z|_r^2+o(rw)|Z|_r
+   \le(-c_0+o(1))|Z|_r^2<0 .
+\end{align*}
+Thus the chosen $\beta$ has the required property. The set $B_i$ depends only on the uniform bound $N_0$, hence can be fixed before $\lambda$ is chosen.
+\end{proof}
+
+\unit{sec:trip}{Exclusion of repeated radial excursions}
+
+\begin{proposition}\label{prop:lower}
+If $\LL\ne\varnothing$, then for every $l\in\LL$,
+\[
+             \lim_{t\to\infty}\frac{\rho(t)}{l(b(t))}=+\infty .
+\]
+In particular, $\rho$ is eventually positive and $(b,\rho)\to\bp$.
+\end{proposition}
+
+\begin{proof}
+Fix $l\in\LL$. Since $\LL$ is closed under multiplication by positive constants, it suffices to prove that $\rho>l(b)$ eventually. Apply Proposition~\ref{prop:transfer} to the following finite family of definable conditions.
+\begin{enumerate}
+ \item Adjoin $1/2$ to each set $B_i$ of Proposition~\ref{prop:descent}. For every choice $(\beta_i)_i\in\prod_i B_i$, take the common open neighborhood of Proposition~\ref{prop:length} for the spherical motion and crossing estimates, using $r,\chi_1,\dots,\chi_k$ as the tests in \eqref{eq:targets}. These neighborhoods are independent of the exponent vector.
+ \item For every $j$, list the three conditions that $J_j(\lambda)$ be positive, negative or zero.
+ \item For every split list the tests $E_{i,\beta}$ of Section~\ref{sec:inside} for all its candidates.
+\end{enumerate}
+By \eqref{eq:transfer} we obtain $\lambda,C$ and $h=CH_\lambda\in\LL$ with $h>l$ along $\bq$. For each split satisfying \eqref{eq:active}, use Proposition~\ref{prop:descent} to choose $\beta_i\in B_i$ such that $\{(z,r):E_{i,\beta_i}(z,r,\lambda)\}\in\bp$. Take $1/2$ elsewhere. Write $U_\beta$ for the common open neighborhood corresponding to this combination and $\sigma_j$ for the sign of $J_j(\lambda)$ along $\bp$. Since all combinations were included in advance, the same $h$ satisfies
+\[
+ \begin{aligned}
+ &E_{i,\beta_i}(z,h(z),\lambda)
+                  &&\text{along }\bq\text{ for each }i\text{ satisfying \eqref{eq:active}},\\
+ &\rho(t)\ge h(b(t))\ \Longrightarrow\
+   (b(t),\rho(t))\in U_\beta
+                  &&\text{for all sufficiently large }t,\\
+ &\rho(t)\ge h(b(t))\ \Longrightarrow\
+   \sgn J_j(\lambda)(b(t),\rho(t))=\sigma_j
+                  &&\text{for large }t,\quad 0\le j\le N .
+ \end{aligned}
+\]
+
+\step{Matching the interior and exterior levels.}
+For every split satisfying \eqref{eq:active}, define along the late trajectory
+\begin{equation}\label{eq:glue}
+ \mathcal B_i(t)=
+ \begin{cases}
+   f(x(t))-m_i(b(t),\rho(t)), & \rho(t)\ge h(b(t)),\\
+   f(x(t))-m_i(z(t),h(z(t))), & \rho(t)\le h(b(t)).
+ \end{cases}
+\end{equation}
+From $h\in\LL$ and $1,d_Z\in\U$ we get $h\to0$ and $h=o(d_Z)$. In the interior apply \eqref{eq:inverse} with $M_0=1,M=2$, obtaining $z\to\bq$ and $|y|<2$. Since $Dh=h\ell_\lambda$, every differentiable function $A$ satisfies
+\[
+ D_z\big(A(z,h(z))\big)[v]
+  =D_z A[v]+\partial_r A\,h(z)\ell_\lambda\tr v
+  =D^* A[v]\big|_{r=h(z)} .
+\]
+Thus in the ball coordinates \eqref{eq:flow} and $E_{i,\beta_i}$ imply
+\[
+ \binom{\dot z}{\dot y}=-\widehat g^{-1}\mathcal D\widehat F,\qquad
+ \mathcal B_i=0\ \Longrightarrow\
+ \dot{\mathcal B}_i=\mathcal D H[-\widehat g^{-1}\mathcal D\widehat F]<0 .
+\]
+At the interface this refers to the local extension of the interior formula. The exterior formula has strictly negative derivative at its zeros by \eqref{eq:cross}.
+
+When $\rho=h(b)$, \eqref{eq:inverse} gives $z=b$, so the formulas agree exactly. If their value is zero at such a time $t_0$, both have local differentiable extensions with
+\[
+ \mathcal B_{i,\pm}(t_0+s)
+      =s\mathcal B_{i,\pm}'(t_0)+o(|s|),\qquad
+      \mathcal B_{i,+}'(t_0)<0,\quad \mathcal B_{i,-}'(t_0)<0 .
+\]
+Thus $\mathcal B_i$ is continuous, and at any sufficiently late zero $t_0$,
+\[
+       \mathcal B_i(t_0-s)>0>\mathcal B_i(t_0+s)\qquad(0<s\ll1).
+\]
+If there were two such zeros, the interval of negativity immediately after the first would have a finite right endpoint. This endpoint would be a zero with negative values on its left, a contradiction. Finiteness of the list of splits therefore gives a common $T$ with
+\[
+  \forall t\ge T\ \forall i\ \text{satisfying \eqref{eq:active}},\qquad
+        \mathcal B_i(t)\ne0 .
+\]
+
+\step{Logarithmic increments and crossings.}
+Suppose $\rho\le h(b)$ occurs arbitrarily late. Put $R(t)=\rho(t)/h(b(t))$. Since $h\in\LL$, for each $A>0$ there exist
+\[
+ T<s_1<s_*<s_2,\qquad R(s_1)\le1,\quad R(s_*)>e^A,\quad R(s_2)\le1 .
+\]
+Let $(t_1,t_2)$ be the component of $\{R>1\}$ containing $s_*$. By continuity, $R(t_1)=R(t_2)=1$. Set $v=\log R$ on $[t_1,t_2]$. Then
+\[
+ v(t_1)=v(t_2)=0,\qquad v(t_*)=\max_{[t_1,t_2]} v
+                 \ge v(s_*)>A .
+\]
+
+On any closed subinterval $[s,t]$ in one group use its fixed representative $j$. From $v=\log\rho-\log C-\sum_\nu\lambda_\nu\log\chi_\nu(b)$ and \eqref{eq:targets},
+\begin{equation}\label{eq:logjump}
+ \left|v(t)-v(s)-\int_s^t J_j(\lambda)(b(\tau),\rho(\tau))\,\dd\tau\right|
+             \le K\left(1+\sum_\nu|\lambda_\nu|\right)=K_\lambda .
+\end{equation}
+Take the maximum $K$ over the finitely many tests and groups. For a half-open interval take closed subintervals approaching the endpoints. Continuity gives the same increment bound. Partition $[t_1,t_*]$ and $[t_*,t_2]$ by group into intervals $I_\nu^+$ and $I_\nu^-$, with representatives $j_\nu^+$ and $j_\nu^-$. By \eqref{eq:cross} each side has at most $N+1$ pieces. Sum \eqref{eq:logjump} over them to obtain
+\[
+ \begin{aligned}
+ v(t_*)&=\sum_\nu\int_{I_\nu^+} J_{j_\nu^+}(\lambda)\,\dd t+E_+,&
+      |E_+|&\le (N+1)K_\lambda,\\
+ -v(t_*)&=\sum_\nu\int_{I_\nu^-} J_{j_\nu^-}(\lambda)\,\dd t+E_-,&
+      |E_-|&\le (N+1)K_\lambda.
+ \end{aligned}
+\]
+The signs of the $J_j$ are fixed on the exterior intervals.
+
+Take $A>(N+1)K_\lambda$. Some earlier group $j$ has $J_j>0$ and some later group $j'$ has $J_{j'}<0$. They are different groups, so $j>j'$. The split $i$ first separating them satisfies \eqref{eq:active} by Section~\ref{sec:inside}. Take times $\tau_1\le t_*\le\tau_2$ in these groups. Since $R\ge1$, \eqref{eq:glue} gives
+\[
+ \mathcal B_i(\tau_1)=(F-m_i)(\tau_1)\ge0,\qquad
+ \mathcal B_i(\tau_2)=(F-m_i)(\tau_2)\le0 .
+\]
+By the intermediate value theorem some $t\in[\tau_1,\tau_2]$ satisfies $\mathcal B_i(t)=0$, contradicting $t>T$.
+
+Therefore $\rho>h(b)>l(b)$ eventually. Apply the same reasoning to every positive multiple of every $l\in\LL$ to obtain
+\begin{equation}\label{eq:actual}
+    \rho>0\ \text{eventually},\qquad
+    \frac{\rho}{l(b)}\longrightarrow+\infty\quad(l\in\LL),\qquad
+    (b,\rho)\longrightarrow\bp .
+\end{equation}
+The last limit follows from \eqref{eq:cut}. The starting time for each comparison may depend on the germ.
+\end{proof}
+
+\unit{sec:zero}{Zeros of the radius and nonoscillation}
+
+\begin{lemma}\label{lem:zero}
+If $\LL=\varnothing$, then $\rho(t)>0$ for all sufficiently large $t$ and $(b(t),\rho(t))\to\bp$.
+\end{lemma}
+
+\begin{proof}
+By hypothesis $\rho/h(b)\to0$ for every positive definable germ $h$. By \eqref{eq:cut} and the finite list of dividing graphs, for each $E\in\bp$ there are an open $D\in\bq$ and a positive definable $\eta$ such that
+\[
+        b\in D,\quad 0<r<\eta(b)\quad\Longrightarrow\quad (b,r)\in E .
+\]
+Indeed the selected interval can only have zero as its lower endpoint. Hence for all sufficiently large $t$ with $\rho(t)>0$, we have $(b(t),\rho(t))\in E$.
+
+In spherical coordinates take $\beta_i=1/2$ and use $\psi(b,r)=r$ as the test in \eqref{eq:targets}. Since $B=\diag(G,1)$,
+\[
+          J_j=L_j\log r=-\frac{\partial_r c_j}{r}.
+\]
+Choose a common $E\in\bp$ where the estimates of Sections~\ref{sec:levels}--\ref{sec:length} hold, the $c_j$ are ordered and differentiable, and the signs of all $J_j$ are fixed.
+There cannot be $j>j'$ with $J_j>0$ and $J_{j'}<0$. Otherwise fix $b$ in the corresponding $D$. For $0<r<\eta(b)$ we have
+\[
+ c_j-c_{j'}>0,\qquad
+ \partial_r(c_j-c_{j'})=-r(J_j-J_{j'})<0 .
+\]
+On the other hand, $c_0,c_N$ are the minimum and maximum of the potential on the sphere. By continuity of $f$ at $P(b)$,
+\[
+ 0<c_j(b,r)-c_{j'}(b,r)
+ \le c_N(b,r)-c_0(b,r)
+ \le 2\sup_{|e|=1}|f(P(b)+r\mathcal{N}(b)e)-f(P(b))|\longrightarrow0
+\]
+as $r\downarrow0$. This contradicts the preceding monotonicity. Only the two extreme values need be attained.
+
+By Section~\ref{sec:base}, $\rho$ is positive arbitrarily late. If it also vanishes arbitrarily late, take sufficiently late times $t_1<t_*<t_2$ with $t_1,t_2$ the finite endpoints of the component of $\{\rho>0\}$ containing $t_*$. Then
+\[
+ \begin{aligned}
+  \log\rho(t_*)-\log\rho(s)&\longrightarrow+\infty &&(s\downarrow t_1),\\
+  \log\rho(t)-\log\rho(t_*)&\longrightarrow-\infty &&(t\uparrow t_2).
+ \end{aligned}
+\]
+Apply \eqref{eq:targets} group by group on $[s,t_*]$ and $[t_*,t]$. As in \eqref{eq:logjump}, the error on each piece is uniformly bounded and each interval meets at most $N+1$ groups. The first limit requires $J_j>0$ in some earlier group and the second requires $J_{j'}<0$ in a later group. Strict descent at the separating levels implies $j>j'$, which we have ruled out. Hence $\rho$ is eventually positive and the observation at the beginning of the proof gives $(b,\rho)\to\bp$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of the theorem]
+Section~\ref{sec:radius} excluded \eqref{eq:finite}. In the remaining case \eqref{eq:gap}, Proposition~\ref{prop:lower} and Lemma~\ref{lem:zero} show that spherical coordinates are defined on a whole tail and the parameters converge to $\bp$. Applying Proposition~\ref{prop:length} to $y=u/\rho$ gives
+\[
+      \int_T^\infty\left|\dt\frac{u(t)}{\rho(t)}\right|\,\dd t<\infty .
+\]
+Thus $u/\rho$ converges and $(b,\rho)$ eventually decides each definable condition. This is \eqref{eq:reject2}, excluded by Proposition~\ref{prop:normal}. The contradiction proves \eqref{eq:set}. In particular, applying \eqref{eq:set} to $\{H=0\}$ and $\{H>0\}$ shows that $H\circ\gamma$ is eventually identically zero, strictly positive or strictly negative.
+
+It remains to prove finiteness of intersections. Choose an open coordinate neighborhood $U$ of $P_*$ on which $H$ is analytic and $S\cap U=H^{-1}(0)\cap U$. Thus $S\cap U$ is relatively closed in $U$. By convergence, $U$ contains a tail of the trajectory.
+
+We verify analyticity in time. The local vector field $X=-g^{-1}Df$ is analytic. Fix $x_0=x(t_0)$ and write
+\[
+ X(x_0+z)=\sum_{j\ge0}P_j[z,\ldots,z],\qquad
+ x(t_0+s)=x_0+\sum_{i\ge1}q_i s^i .
+\]
+Regard the second series initially as formal. Comparing coefficients in $x'=X(x)$ gives the recursion
+\[
+ (m+1)q_{m+1}=[s^m]\,X\!\left(x_0+\sum_{i=1}^m q_i s^i\right),\qquad m\ge0 .
+\]
+Choose $R>0$ with $M_R=\sum_{j\ge0}\norm{P_j} R^j<\infty$, and $a>0$ with $aM_R\le R$. Put $S_N=\sum_{i=1}^{N}|q_i|a^i$. Expanding the composition over tuples of positive indices and dropping the restriction on total degree gives
+\[
+ S_{N+1}\le a\sum_{j=0}^N\norm{P_j} S_N^j
+           \le aM_R\le R\qquad\text{whenever }S_N\le R.
+\]
+Induction from $S_0=0$ gives a positive radius of convergence. Termwise differentiation yields an analytic solution, which agrees with the given solution by local Lipschitz uniqueness. At $t_0=0$, continuity and the equation imply that the right derivative equals $X(x_0)$. Joining to the analytic solution on the left with the same initial value gives an analytic extension through the endpoint.
+
+Take any $T\ge0$ with $\gamma([T,\infty))\subset U$. If $H\circ\gamma$ is eventually zero, the analytic identity theorem makes it zero throughout $[T,\infty)$. Otherwise \eqref{eq:set} gives $T'\ge T$ such that $H\circ\gamma$ has no zeros on $[T',\infty)$. Infinitely many zeros on $[T,T']$ would have an accumulation point by compactness and would again force identical vanishing by analyticity in time. Thus there are only finitely many intersection times. Restoring the original gradient convention proves the theorem.
+\end{proof}
+\end{document}
