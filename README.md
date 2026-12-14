@@ -6,7 +6,7 @@ This preprint presents a proof of the strong gradient conjecture attributed to R
 
 ## Main result
 
-Let $(M,g)$ be a real analytic Riemannian manifold of finite dimension and let $f\colon M\to\mathbb{R}$ be real analytic. Suppose a continuous trajectory $\gamma\colon[0,\infty)\to M$ satisfies
+Let $(M,g)$ be a real analytic Riemannian manifold of finite dimension and let $f\colon M\to\text{ℝ}$ be real analytic. Suppose a continuous trajectory $\gamma\colon[0,\infty)\to M$ satisfies
 
 ```math
 \dot{\gamma}(t)=\nabla_g f(\gamma(t))\quad(t>0),
@@ -28,7 +28,7 @@ Choose a neighborhood $U$ of $P_{\ast}$ where $H$ is analytic. For every $T\ge 0
 \left|\lbrace t\ge T\mid H(\gamma(t))=0\rbrace\right|<\infty.
 ```
 
-More generally, for any set germ $S$ definable in $\mathbb{R}_{\mathrm{an,pow}}$ in an analytic chart, the truth of $\gamma(t)\in S$ is eventually constant. The trajectory itself need not be definable.
+More generally, for any set germ $S$ definable in $\text{ℝ}_{\mathrm{an,pow}}$ in an analytic chart, the truth of $\gamma(t)\in S$ is eventually constant. The trajectory itself need not be definable.
 
 ## Which conjecture?
 
