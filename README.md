@@ -6,29 +6,29 @@ This preprint presents a proof of the strong gradient conjecture attributed to R
 
 ## Main result
 
-Let $(M,g)$ be a real analytic Riemannian manifold of finite dimension and let $f\colon M\to\mathbb R$ be real analytic. Suppose a continuous trajectory $\gamma\colon[0,\infty)\to M$ satisfies
+Let $(M,g)$ be a real analytic Riemannian manifold of finite dimension and let $f\colon M\to\mathbb{R}$ be real analytic. Suppose a continuous trajectory $\gamma\colon[0,\infty)\to M$ satisfies
 
-$$
-\dot\gamma(t)=\nabla_g f(\gamma(t))\quad(t>0),
-\qquad \omega(\gamma)=\{P_*\}.
-$$
+```math
+\dot{\gamma}(t)=\nabla_g f(\gamma(t))\quad(t>0),
+\qquad \omega(\gamma)=\lbrace P_{\ast}\rbrace.
+```
 
-For each real analytic function germ $H$ at $P_*$, the sign of $H\circ\gamma$ eventually stabilizes.
+For each real analytic function germ $H$ at $P_{\ast}$, the sign of $H\circ\gamma$ eventually stabilizes.
 
-$$
-\exists T_H\ge 0,\quad \exists \sigma\in\{-1,0,1\},\quad
-\forall t\ge T_H,\qquad \operatorname{sgn} H(\gamma(t))=\sigma.
-$$
+```math
+\exists T_H\ge 0,\quad \exists \sigma\in\lbrace -1,0,1\rbrace,\quad
+\forall t\ge T_H,\qquad \mathrm{sgn}(H(\gamma(t)))=\sigma.
+```
 
-Choose a neighborhood $U$ of $P_*$ where $H$ is analytic. For every $T\ge 0$ with $\gamma([T,\infty))\subset U$,
+Choose a neighborhood $U$ of $P_{\ast}$ where $H$ is analytic. For every $T\ge 0$ with $\gamma([T,\infty))\subseteq U$,
 
-$$
-\gamma([T,\infty))\subset H^{-1}(0)
+```math
+\gamma([T,\infty))\subseteq H^{-1}(0)
 \quad\text{or}\quad
-\#\{t\ge T:H(\gamma(t))=0\}<\infty.
-$$
+\left|\lbrace t\ge T\mid H(\gamma(t))=0\rbrace\right|<\infty.
+```
 
-More generally, for any set germ $S$ definable in $\mathbb R_{\mathrm{an,pow}}$ in an analytic chart, the truth of $\gamma(t)\in S$ is eventually constant. The trajectory itself need not be definable.
+More generally, for any set germ $S$ definable in $\mathbb{R}_{\mathrm{an,pow}}$ in an analytic chart, the truth of $\gamma(t)\in S$ is eventually constant. The trajectory itself need not be definable.
 
 ## Which conjecture?
 
