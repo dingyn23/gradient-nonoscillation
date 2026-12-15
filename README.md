@@ -1,6 +1,6 @@
 # Non-oscillation of Real Analytic Gradient Trajectories
 
-[Preprint (PDF)](paper/nonoscillation.pdf) · [TeX source](paper/nonoscillation.tex) · [Lean statement](formal/Problem.lean#L95) · [Lean proof](formal/Answer.lean#L140) · [Verification guide](VERIFY.md)
+[arXiv:2612.21513](https://arxiv.org/abs/2612.21513) · [Preprint (PDF)](paper/nonoscillation.pdf) · [TeX source](paper/nonoscillation.tex) · [Lean statement](formal/Problem.lean#L95) · [Lean proof](formal/Answer.lean#L140) · [Verification guide](VERIFY.md)
 
 This preprint presents a proof of the strong gradient conjecture attributed to Robert Moussu. The argument applies in every finite dimension, including at critical points where the Hessian vanishes. **The Lean formalization takes two theorems of o-minimal geometry as explicit hypotheses.** Their statements and references are given below.
 
